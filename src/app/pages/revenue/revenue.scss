@@ -1,0 +1,16 @@
+// Temporary placeholder card until the real page is built
+.placeholder {
+  padding: calc(var(--wd-space) * 3);
+  border-radius: var(--wd-radius-card);
+  background: var(--wd-card-bg);
+  border: 1px solid var(--wd-card-edge);
+
+  h2 {
+    margin-top: 0;
+  }
+
+  p {
+    margin-bottom: 0;
+    color: var(--wd-text-secondary);
+  }
+}
