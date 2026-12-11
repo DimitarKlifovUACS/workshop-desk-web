@@ -1,6 +1,6 @@
 import { Component, computed, input } from '@angular/core';
 import { ChartConfiguration, ScriptableContext } from 'chart.js';
-import { BaseChartDirective } from 'ng2-charts';
+import { BaseChartDirective, provideCharts, withDefaultRegisterables } from 'ng2-charts';
 import { MonthPoint } from '../../features/revenue/revenue-months';
 import { APP_CURRENCY, MoneyTotal } from '../money-total/money-total';
 
@@ -25,6 +25,8 @@ function withAlpha(hex: string, alpha: number): string {
 @Component({
   selector: 'app-revenue-chart',
   imports: [BaseChartDirective, MoneyTotal],
+  // Chart.js is set up here, not in app.config.ts: then it is only downloaded with the pages that show a chart
+  providers: [provideCharts(withDefaultRegisterables())],
   templateUrl: './revenue-chart.html',
   styleUrl: './revenue-chart.scss',
 })
