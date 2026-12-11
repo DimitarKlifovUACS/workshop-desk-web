@@ -49,6 +49,7 @@
 }
 
 .cards {
+  user-select: none; // dragging should move cards, not select their text
   list-style: none;
   margin: 0;
   padding: 0;
