@@ -1,5 +1,10 @@
-import { Component, inject, input, output } from '@angular/core';
-import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Component, inject, input, output, viewChild } from '@angular/core';
+import {
+  FormGroupDirective,
+  NonNullableFormBuilder,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
@@ -21,6 +26,9 @@ import { NewWorkItem } from '../../../core/models';
 })
 export class WorkItemForm {
   readonly saving = input(false);
+  /** The <form [formGroup]> directive: it remembers whether the form was submitted. */
+  private readonly formDirective = viewChild.required(FormGroupDirective);
+
   readonly submitted = output<NewWorkItem>();
 
   protected readonly form = inject(NonNullableFormBuilder).group({
@@ -44,6 +52,8 @@ export class WorkItemForm {
 
   /** Called by the page after the work item was saved. */
   reset(): void {
-    this.form.reset();
+    // resetForm() also clears the "submitted" flag; form.reset() alone would leave it set,
+    // and Material would then show "required" errors on the empty fields right away
+    this.formDirective().resetForm();
   }
 }

@@ -53,5 +53,7 @@ describe('WorkItemForm', () => {
     expect(
       (element.querySelector('input[formcontrolname="description"]') as HTMLInputElement).value,
     ).toBe('');
+    // after a reset the empty form must not show error messages
+    expect(element.querySelectorAll('mat-error').length).toBe(0);
   });
 });
