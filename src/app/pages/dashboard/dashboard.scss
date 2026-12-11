@@ -1,16 +1,185 @@
-// Temporary placeholder card until the real page is built
-.placeholder {
-  padding: calc(var(--wd-space) * 3);
+.card {
   border-radius: var(--wd-radius-card);
   background: var(--wd-card-bg);
   border: 1px solid var(--wd-card-edge);
+  padding: calc(var(--wd-space) * 3);
+}
+
+// ---- Welcome ----
+
+.welcome {
+  margin-bottom: calc(var(--wd-space) * 2);
+  // a soft blue glow, the closest we get to the reference's hero image without copying it
+  background:
+    radial-gradient(
+      circle at 85% 20%,
+      color-mix(in srgb, var(--wd-accent) 35%, transparent),
+      transparent 55%
+    ),
+    var(--wd-card-bg);
+}
+
+.welcome-small {
+  margin: 0;
+  color: var(--wd-text-secondary);
+}
+
+.welcome-name {
+  margin: 4px 0 var(--wd-space);
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.welcome-text {
+  margin: 0;
+  color: var(--wd-text-secondary);
+}
+
+// ---- Stat tiles ----
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: calc(var(--wd-space) * 2);
+  margin-bottom: calc(var(--wd-space) * 2);
+}
+
+.tile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--wd-space) * 2);
+  padding: calc(var(--wd-space) * 2.5);
+  color: var(--wd-text);
+  text-decoration: none;
+  transition: border-color 150ms ease;
+
+  &:hover {
+    border-color: color-mix(in srgb, var(--wd-accent) 60%, transparent);
+  }
+}
+
+.tile-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.tile-label {
+  color: var(--wd-text-secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.tile-value {
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+
+.tile-note {
+  margin-left: 4px;
+  color: var(--wd-warning);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.tile-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--wd-radius-control);
+  background: var(--wd-accent);
+}
+
+// ---- Chart and open orders ----
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: calc(var(--wd-space) * 2);
+  align-items: start;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 
   h2 {
-    margin-top: 0;
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+}
+
+.more {
+  color: var(--wd-accent-text);
+  font-size: 0.875rem;
+}
+
+.subtitle {
+  margin: 4px 0 calc(var(--wd-space) * 2);
+  color: var(--wd-text-secondary);
+  font-size: 0.875rem;
+}
+
+.orders {
+  list-style: none;
+  margin: var(--wd-space) 0 0;
+  padding: 0;
+}
+
+.order {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wd-space);
+  padding: calc(var(--wd-space) * 1.5) var(--wd-space);
+  border-radius: var(--wd-radius-control);
+  color: var(--wd-text);
+  text-decoration: none;
+  border-top: 1px solid var(--wd-card-edge);
+
+  &:hover {
+    background: color-mix(in srgb, var(--wd-accent) 10%, transparent);
+  }
+}
+
+li:first-child .order {
+  border-top: none;
+}
+
+.order-main {
+  display: flex;
+  flex-direction: column;
+}
+
+.order-plate {
+  font-weight: 600;
+}
+
+.order-meta {
+  color: var(--wd-text-secondary);
+  font-size: 0.8125rem;
+}
+
+@media (max-width: 1199px) {
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  p {
-    margin-bottom: 0;
-    color: var(--wd-text-secondary);
+  .columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 599px) {
+  .tiles {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: calc(var(--wd-space) * 2);
   }
 }

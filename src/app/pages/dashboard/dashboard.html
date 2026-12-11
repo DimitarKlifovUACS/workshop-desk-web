@@ -1,4 +1,82 @@
-<section class="placeholder">
-  <h2>Dashboard</h2>
-  <p>Stat tiles and the revenue chart will be shown here.</p>
+<section class="welcome card">
+  <p class="welcome-small">Welcome back,</p>
+  <h2 class="welcome-name">{{ firstName() || 'there' }}</h2>
+  <p class="welcome-text">Here is what is happening in the workshop today.</p>
 </section>
+
+<app-page-state [loading]="store.loading()" [error]="store.error()" (retry)="store.load()">
+  <!-- Four key figures: 4 per row on desktop, 2 on tablets, 1 on phones -->
+  <div class="tiles">
+    <a class="card tile" routerLink="/vehicles">
+      <span class="tile-text">
+        <span class="tile-label">Vehicles</span>
+        <span class="tile-value">{{ store.vehicleCount() }}</span>
+      </span>
+      <span class="tile-icon" aria-hidden="true"><mat-icon>directions_car</mat-icon></span>
+    </a>
+
+    <a class="card tile" routerLink="/board">
+      <span class="tile-text">
+        <span class="tile-label">Open orders</span>
+        <span class="tile-value">{{ store.openOrders().length }}</span>
+      </span>
+      <span class="tile-icon" aria-hidden="true"><mat-icon>assignment</mat-icon></span>
+    </a>
+
+    <a class="card tile" routerLink="/board">
+      <span class="tile-text">
+        <span class="tile-label">Work in progress</span>
+        <span class="tile-value">
+          {{ store.inProgressCount() }}
+          <span class="tile-note">{{ store.waitingCount() }} waiting</span>
+        </span>
+      </span>
+      <span class="tile-icon" aria-hidden="true"><mat-icon>build</mat-icon></span>
+    </a>
+
+    <a class="card tile" routerLink="/reports/revenue">
+      <span class="tile-text">
+        <span class="tile-label">Revenue this month</span>
+        <span class="tile-value"><app-money-total [amount]="store.revenueThisMonth()" /></span>
+      </span>
+      <span class="tile-icon" aria-hidden="true"><mat-icon>payments</mat-icon></span>
+    </a>
+  </div>
+
+  <div class="columns">
+    <section class="card" aria-labelledby="revenue-title">
+      <header class="card-header">
+        <h2 id="revenue-title">Revenue overview</h2>
+        <a routerLink="/reports/revenue" class="more">Details</a>
+      </header>
+      <p class="subtitle">Last 6 months</p>
+      <app-revenue-chart [months]="store.months()" [height]="240" />
+    </section>
+
+    <section class="card" aria-labelledby="orders-title">
+      <header class="card-header">
+        <h2 id="orders-title">Open orders</h2>
+        <a routerLink="/board" class="more">Board</a>
+      </header>
+      @if (store.latestOpenOrders().length === 0) {
+        <p class="subtitle">No open orders. Open one from a vehicle's page.</p>
+      } @else {
+        <ul class="orders">
+          @for (order of store.latestOpenOrders(); track order.id) {
+            <li>
+              <a class="order" [routerLink]="['/orders', order.id]">
+                <span class="order-main">
+                  <span class="order-plate">{{ order.licensePlate }}</span>
+                  <span class="order-meta"
+                    >Order #{{ order.id }} · {{ order.createdAt | date: 'mediumDate' }}</span
+                  >
+                </span>
+                <app-status-badge [status]="order.status" />
+              </a>
+            </li>
+          }
+        </ul>
+      }
+    </section>
+  </div>
+</app-page-state>
