@@ -1,0 +1,21 @@
+:host {
+  display: inline-flex;
+  flex-direction: column;
+}
+
+.label {
+  color: var(--wd-text-secondary);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.amount {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums; // every digit the same width, so amounts line up in columns
+}
+
+:host(.large) .amount {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
