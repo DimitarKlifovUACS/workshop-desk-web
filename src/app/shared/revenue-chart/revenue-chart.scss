@@ -1,0 +1,44 @@
+:host {
+  display: block;
+}
+
+.chart {
+  position: relative; // Chart.js sizes the canvas to this box
+  width: 100%;
+}
+
+.numbers {
+  margin-top: calc(var(--wd-space) * 2);
+
+  summary {
+    cursor: pointer;
+    color: var(--wd-accent-text);
+    font-size: 0.875rem;
+  }
+
+  table {
+    width: 100%;
+    max-width: 420px;
+    margin-top: var(--wd-space);
+    border-collapse: collapse;
+  }
+
+  th,
+  td {
+    padding: 6px var(--wd-space);
+    text-align: left;
+    border-bottom: 1px solid var(--wd-card-edge);
+    font-weight: 400;
+  }
+
+  thead th {
+    color: var(--wd-text-secondary);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .number {
+    text-align: right;
+  }
+}

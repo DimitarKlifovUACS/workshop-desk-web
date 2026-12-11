@@ -1,0 +1,33 @@
+<div class="chart" [style.height.px]="height()">
+  <canvas
+    baseChart
+    type="line"
+    [data]="data()"
+    [options]="options()"
+    role="img"
+    [attr.aria-label]="summary()"
+  ></canvas>
+</div>
+
+<details class="numbers">
+  <summary>Show as table</summary>
+  <table>
+    <caption class="visually-hidden">
+      Revenue by month
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">Month</th>
+        <th scope="col" class="number">Revenue</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (month of months(); track month.label) {
+        <tr>
+          <th scope="row">{{ month.label }}</th>
+          <td class="number"><app-money-total [amount]="month.revenue" /></td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</details>
