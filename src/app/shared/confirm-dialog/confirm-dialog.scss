@@ -1,0 +1,15 @@
+@use '@angular/material' as mat;
+
+p {
+  margin: 0;
+  color: var(--wd-text-secondary);
+}
+
+.danger {
+  @include mat.button-overrides(
+    (
+      filled-container-color: var(--wd-danger),
+      filled-label-text-color: var(--wd-text),
+    )
+  );
+}
