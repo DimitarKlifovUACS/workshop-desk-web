@@ -1,0 +1,29 @@
+@if (loading()) {
+  <div class="state" role="status" aria-live="polite">
+    <mat-spinner diameter="40" aria-hidden="true" />
+    @if (slow()) {
+      <p class="state-title">Waking up the server…</p>
+      <p class="state-text">The free server sleeps when nobody uses it. This can take up to 2 minutes.</p>
+    } @else {
+      <p class="state-title">Loading…</p>
+    }
+  </div>
+} @else if (error()) {
+  <div class="state" role="alert">
+    <mat-icon class="state-icon error-icon" aria-hidden="true">error</mat-icon>
+    <p class="state-title">Something went wrong</p>
+    <p class="state-text">{{ error() }}</p>
+    <button mat-flat-button type="button" (click)="retry.emit()">
+      <mat-icon aria-hidden="true">refresh</mat-icon>
+      Try again
+    </button>
+  </div>
+} @else if (empty()) {
+  <div class="state">
+    <mat-icon class="state-icon" aria-hidden="true">inbox</mat-icon>
+    <p class="state-title">{{ emptyText() }}</p>
+    <ng-content select="[emptyAction]" />
+  </div>
+} @else {
+  <ng-content />
+}

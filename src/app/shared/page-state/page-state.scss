@@ -1,0 +1,42 @@
+@use '@angular/material' as mat;
+
+:host {
+  display: block;
+}
+
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--wd-space);
+  padding: calc(var(--wd-space) * 6) calc(var(--wd-space) * 2);
+  text-align: center;
+
+  @include mat.progress-spinner-overrides(
+    (
+      active-indicator-color: var(--wd-accent),
+    )
+  );
+}
+
+.state-icon {
+  width: 40px;
+  height: 40px;
+  font-size: 40px;
+  color: var(--wd-text-secondary);
+}
+
+.error-icon {
+  color: var(--wd-danger);
+}
+
+.state-title {
+  margin: var(--wd-space) 0 0;
+  font-weight: 600;
+}
+
+.state-text {
+  margin: 0 0 var(--wd-space);
+  max-width: 420px;
+  color: var(--wd-text-secondary);
+}
