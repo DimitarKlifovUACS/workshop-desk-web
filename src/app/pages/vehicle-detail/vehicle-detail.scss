@@ -1,0 +1,174 @@
+@use '@angular/material' as mat;
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: calc(var(--wd-space) * 2);
+  color: var(--wd-text-secondary);
+  text-decoration: none;
+  font-size: 0.875rem;
+
+  &:hover {
+    color: var(--wd-text);
+  }
+
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+}
+
+// Vehicle card on the left, orders on the right; stacked on smaller screens
+.layout {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: calc(var(--wd-space) * 3);
+  align-items: start;
+}
+
+.card {
+  border-radius: var(--wd-radius-card);
+  background: var(--wd-card-bg);
+  border: 1px solid var(--wd-card-edge);
+  padding: calc(var(--wd-space) * 3);
+}
+
+.vehicle-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--wd-radius-control);
+  background: var(--wd-accent);
+  margin-bottom: calc(var(--wd-space) * 2);
+}
+
+.plate {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.vehicle-name {
+  margin: 4px 0 calc(var(--wd-space) * 3);
+  color: var(--wd-text-secondary);
+}
+
+.facts {
+  margin: 0;
+  display: grid;
+  gap: calc(var(--wd-space) * 2);
+
+  dt {
+    color: var(--wd-text-secondary);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  dd {
+    margin: 4px 0 0;
+    font-weight: 600;
+  }
+}
+
+.tag {
+  margin-left: var(--wd-space);
+  padding: 2px var(--wd-space);
+  border-radius: var(--wd-radius-control);
+  background: color-mix(in srgb, var(--wd-warning) 15%, transparent);
+  color: var(--wd-warning);
+  font-size: 0.75rem;
+}
+
+.card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--wd-space) * 2);
+  margin-bottom: calc(var(--wd-space) * 2);
+
+  h2 {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+}
+
+.primary-button {
+  @include mat.button-overrides(
+    (
+      filled-container-color: var(--wd-accent),
+      filled-label-text-color: var(--wd-text),
+      filled-container-shape: var(--wd-radius-control),
+    )
+  );
+}
+
+.empty {
+  margin: 0;
+  padding: calc(var(--wd-space) * 3) 0;
+  color: var(--wd-text-secondary);
+}
+
+.orders {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+// Each order is one big link row
+.order {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--wd-space) calc(var(--wd-space) * 2);
+  padding: calc(var(--wd-space) * 2);
+  border-radius: var(--wd-radius-control);
+  color: var(--wd-text);
+  text-decoration: none;
+  border-top: 1px solid var(--wd-card-edge);
+
+  &:hover {
+    background: color-mix(in srgb, var(--wd-accent) 10%, transparent);
+  }
+}
+
+li:first-child .order {
+  border-top: none;
+}
+
+.order-number {
+  font-weight: 600;
+  min-width: 96px;
+}
+
+.order-dates {
+  flex: 1;
+  color: var(--wd-text-secondary);
+  font-size: 0.875rem;
+}
+
+.chevron {
+  color: var(--wd-text-secondary);
+}
+
+@media (max-width: 1023px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 599px) {
+  .card {
+    padding: calc(var(--wd-space) * 2);
+  }
+
+  .primary-button {
+    width: 100%;
+  }
+}

@@ -1,0 +1,78 @@
+<a class="back-link" routerLink="/vehicles">
+  <mat-icon aria-hidden="true">arrow_back</mat-icon>
+  All vehicles
+</a>
+
+<app-page-state [loading]="store.loading()" [error]="store.error()" (retry)="store.reload()">
+  @if (store.vehicle(); as vehicle) {
+    <div class="layout">
+      <!-- Vehicle card -->
+      <section class="card vehicle-card" aria-labelledby="vehicle-title">
+        <div class="vehicle-icon" aria-hidden="true">
+          <mat-icon>directions_car</mat-icon>
+        </div>
+        <h2 id="vehicle-title" class="plate">{{ vehicle.licensePlate }}</h2>
+        <p class="vehicle-name">{{ vehicle.make }} {{ vehicle.model }}</p>
+
+        <dl class="facts">
+          <div>
+            <dt>Owner</dt>
+            <dd>{{ vehicle.ownerName }}</dd>
+          </div>
+          <div>
+            <dt>Year</dt>
+            <dd>
+              {{ vehicle.year }}
+              @if (vehicle.old) {
+                <span class="tag">Pre-2020</span>
+              }
+            </dd>
+          </div>
+          <div>
+            <dt>Service orders</dt>
+            <dd>{{ store.orders().length }}</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- Order history -->
+      <section class="card" aria-labelledby="orders-title">
+        <header class="card-header">
+          <h2 id="orders-title">Service orders</h2>
+          <button
+            mat-flat-button
+            type="button"
+            class="primary-button"
+            [disabled]="store.opening()"
+            (click)="openOrder()"
+          >
+            <mat-icon aria-hidden="true">add</mat-icon>
+            {{ store.opening() ? 'Opening…' : 'Open new order' }}
+          </button>
+        </header>
+
+        @if (store.orders().length === 0) {
+          <p class="empty">No service orders yet. Open the first one when the vehicle arrives.</p>
+        } @else {
+          <ul class="orders">
+            @for (order of store.orders(); track order.id) {
+              <li>
+                <a class="order" [routerLink]="['/orders', order.id]">
+                  <span class="order-number">Order #{{ order.id }}</span>
+                  <app-status-badge [status]="order.status" />
+                  <span class="order-dates">
+                    Opened {{ order.createdAt | date: 'mediumDate' }}
+                    @if (order.completedAt) {
+                      · Completed {{ order.completedAt | date: 'mediumDate' }}
+                    }
+                  </span>
+                  <mat-icon class="chevron" aria-hidden="true">chevron_right</mat-icon>
+                </a>
+              </li>
+            }
+          </ul>
+        }
+      </section>
+    </div>
+  }
+</app-page-state>

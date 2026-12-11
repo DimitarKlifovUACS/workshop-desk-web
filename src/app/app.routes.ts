@@ -31,6 +31,12 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/vehicles/vehicles').then((m) => m.Vehicles),
       },
       {
+        // The parameter route: /vehicles/3 shows vehicle 3 (the id arrives as the component's `id` input)
+        path: 'vehicles/:id',
+        title: 'Vehicle',
+        loadComponent: () => import('./pages/vehicle-detail/vehicle-detail').then((m) => m.VehicleDetail),
+      },
+      {
         path: 'board',
         title: 'Workshop board',
         loadComponent: () => import('./pages/board/board').then((m) => m.Board),
