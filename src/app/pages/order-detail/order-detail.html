@@ -1,0 +1,166 @@
+<app-page-state [loading]="store.loading()" [error]="store.error()" (retry)="store.reload()">
+  @if (store.order(); as order) {
+    <a class="back-link" [routerLink]="['/vehicles', order.vehicleId]">
+      <mat-icon aria-hidden="true">arrow_back</mat-icon>
+      {{ order.licensePlate }}
+    </a>
+
+    <!-- Summary and actions -->
+    <section class="card summary" aria-labelledby="order-title">
+      <div class="summary-main">
+        <div class="title-row">
+          <h2 id="order-title">Order #{{ order.id }}</h2>
+          <app-status-badge [status]="order.status" />
+        </div>
+        <p class="dates">
+          Opened {{ order.createdAt | date: 'medium' }}
+          @if (order.completedAt) {
+            · Completed {{ order.completedAt | date: 'medium' }}
+          }
+        </p>
+      </div>
+
+      <div class="figures">
+        <app-money-total label="Parts total" size="large" [amount]="store.partsTotal()" />
+        <div class="figure">
+          <span class="figure-label">Estimated work</span>
+          <span class="figure-value">{{ store.totalHours() }} h</span>
+        </div>
+      </div>
+
+      <div class="order-actions">
+        @if (!store.isLocked()) {
+          <button
+            mat-flat-button
+            type="button"
+            class="complete-button"
+            [disabled]="!store.canComplete() || completing()"
+            aria-describedby="complete-hint"
+            (click)="completeOrder()"
+          >
+            <mat-icon aria-hidden="true">task_alt</mat-icon>
+            {{ completing() ? 'Completing…' : 'Complete order' }}
+          </button>
+        }
+        <button mat-stroked-button type="button" class="delete-order" (click)="deleteOrder()">
+          <mat-icon aria-hidden="true">delete</mat-icon>
+          Delete order
+        </button>
+      </div>
+
+      <!-- The completion rule, explained before the user tries -->
+      @if (store.isLocked()) {
+        <p class="notice locked" id="complete-hint">
+          <mat-icon aria-hidden="true">lock</mat-icon>
+          This order is completed. Its work items and parts can no longer be changed.
+        </p>
+      } @else if (store.unfinishedItems().length > 0) {
+        <p class="notice" id="complete-hint">
+          <mat-icon aria-hidden="true">info</mat-icon>
+          To complete the order, finish all work first:
+          {{ store.unfinishedItems().length }}
+          {{ store.unfinishedItems().length === 1 ? 'work item is' : 'work items are' }} not done
+          ({{ unfinishedNames() }}).
+        </p>
+      } @else {
+        <p class="notice ready" id="complete-hint">
+          <mat-icon aria-hidden="true">check_circle</mat-icon>
+          All work is done. The order can be completed.
+        </p>
+      }
+    </section>
+
+    <div class="columns">
+      <!-- Work items -->
+      <section class="card" aria-labelledby="work-title">
+        <h2 id="work-title">Work items</h2>
+        @if (store.workItems().length === 0) {
+          <p class="empty">
+            No work items yet.{{ store.isLocked() ? '' : ' Add the work this car needs below.' }}
+          </p>
+        } @else {
+          <ul class="work-list">
+            @for (item of store.workItems(); track item.id) {
+              <li>
+                <app-work-item-card
+                  [item]="item"
+                  [locked]="store.isLocked()"
+                  (moveTo)="moveWorkItem(item, $event)"
+                  (remove)="deleteWorkItem(item)"
+                />
+              </li>
+            }
+          </ul>
+        }
+        @if (!store.isLocked()) {
+          <app-work-item-form [saving]="addingWorkItem()" (submitted)="addWorkItem($event)" />
+        }
+      </section>
+
+      <!-- Parts -->
+      <section class="card" aria-labelledby="parts-title">
+        <h2 id="parts-title">Parts</h2>
+        @if (store.parts().length === 0) {
+          <p class="empty">No parts used yet.</p>
+        } @else {
+          <div class="table-scroll">
+            <table class="parts">
+              <caption class="visually-hidden">
+                Parts used for this order
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Part</th>
+                  <th scope="col" class="number">Qty</th>
+                  <th scope="col" class="number">Unit price</th>
+                  <th scope="col" class="number">Total</th>
+                  @if (!store.isLocked()) {
+                    <th scope="col"><span class="visually-hidden">Actions</span></th>
+                  }
+                </tr>
+              </thead>
+              <tbody>
+                @for (part of store.parts(); track part.id) {
+                  <tr>
+                    <td>{{ part.name }}</td>
+                    <td class="number">{{ part.quantity }}</td>
+                    <td class="number"><app-money-total [amount]="part.unitPrice" /></td>
+                    <td class="number">
+                      <app-money-total [amount]="part.quantity * part.unitPrice" />
+                    </td>
+                    @if (!store.isLocked()) {
+                      <td class="action">
+                        <button
+                          mat-icon-button
+                          type="button"
+                          class="delete"
+                          [attr.aria-label]="'Delete ' + part.name"
+                          matTooltip="Delete"
+                          (click)="deletePart(part)"
+                        >
+                          <mat-icon>delete</mat-icon>
+                        </button>
+                      </td>
+                    }
+                  </tr>
+                }
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th scope="row" colspan="3">Parts total</th>
+                  <td class="number"><app-money-total [amount]="store.partsTotal()" /></td>
+                  @if (!store.isLocked()) {
+                    <td></td>
+                  }
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        }
+        @if (!store.isLocked()) {
+          <app-part-form [saving]="addingPart()" (submitted)="addPart($event)" />
+        }
+      </section>
+    </div>
+  }
+</app-page-state>

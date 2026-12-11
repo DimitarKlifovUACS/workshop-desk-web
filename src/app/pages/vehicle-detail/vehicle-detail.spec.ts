@@ -1,6 +1,6 @@
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { Router, provideRouter } from '@angular/router';
 import { of } from 'rxjs';
 import { ServiceOrder, Vehicle } from '../../core/models';
 import { VehicleDetailStore } from '../../features/vehicles/vehicle-detail.store';
@@ -89,7 +89,8 @@ describe('VehicleDetail page', () => {
     expect(links[1].textContent).toContain('Completed');
   });
 
-  it('opens a new order with the button', async () => {
+  it('opens a new order with the button and goes to it', async () => {
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
     const element = await render();
     const button = Array.from(element.querySelectorAll('button')).find((b) =>
       b.textContent?.includes('Open new order'),
@@ -97,6 +98,7 @@ describe('VehicleDetail page', () => {
 
     button?.click();
     expect(store.openOrder).toHaveBeenCalled();
+    expect(navigate).toHaveBeenCalledWith(['/orders', 5]);
   });
 
   it('shows the error instead of the vehicle when it cannot be loaded', async () => {

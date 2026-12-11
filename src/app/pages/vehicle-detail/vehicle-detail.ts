@@ -3,7 +3,7 @@ import { Component, effect, inject, input, untracked } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { toApiError } from '../../core/api/api-error';
 import { VehicleDetailStore } from '../../features/vehicles/vehicle-detail.store';
 import { PageState } from '../../shared/page-state/page-state';
@@ -25,6 +25,7 @@ export class VehicleDetail {
 
   protected readonly store = inject(VehicleDetailStore);
   private readonly snackBar = inject(MatSnackBar);
+  private readonly router = inject(Router);
 
   constructor() {
     // Load whenever the :id changes (e.g. navigating from one vehicle straight to another)
@@ -36,7 +37,10 @@ export class VehicleDetail {
 
   protected openOrder(): void {
     this.store.openOrder().subscribe({
-      next: (order) => this.snackBar.open(`Order #${order.id} opened.`, 'OK', { duration: 4000 }),
+      next: (order) => {
+        this.snackBar.open(`Order #${order.id} opened.`, 'OK', { duration: 4000 });
+        void this.router.navigate(['/orders', order.id]); // straight to the new order to add its work
+      },
       error: (error: unknown) =>
         this.snackBar.open(toApiError(error).message, 'OK', { duration: 6000 }),
     });

@@ -1,0 +1,220 @@
+@use '@angular/material' as mat;
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: calc(var(--wd-space) * 2);
+  color: var(--wd-text-secondary);
+  text-decoration: none;
+  font-size: 0.875rem;
+
+  &:hover {
+    color: var(--wd-text);
+  }
+
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.card {
+  border-radius: var(--wd-radius-card);
+  background: var(--wd-card-bg);
+  border: 1px solid var(--wd-card-edge);
+  padding: calc(var(--wd-space) * 3);
+
+  h2 {
+    margin: 0 0 calc(var(--wd-space) * 2);
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+}
+
+// ---- Summary ----
+
+.summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: calc(var(--wd-space) * 2) calc(var(--wd-space) * 4);
+  margin-bottom: calc(var(--wd-space) * 3);
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--wd-space) * 2);
+
+  h2 {
+    margin: 0;
+    font-size: 1.5rem;
+  }
+}
+
+.dates {
+  margin: var(--wd-space) 0 0;
+  color: var(--wd-text-secondary);
+  font-size: 0.875rem;
+}
+
+.figures {
+  display: flex;
+  gap: calc(var(--wd-space) * 4);
+}
+
+.figure {
+  display: flex;
+  flex-direction: column;
+}
+
+.figure-label {
+  color: var(--wd-text-secondary);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.figure-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.order-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--wd-space);
+}
+
+.complete-button {
+  @include mat.button-overrides(
+    (
+      filled-container-color: var(--wd-success),
+      filled-label-text-color: var(--wd-text),
+      filled-container-shape: var(--wd-radius-control),
+    )
+  );
+}
+
+.delete-order {
+  @include mat.button-overrides(
+    (
+      outlined-label-text-color: var(--wd-danger-text),
+      outlined-outline-color: color-mix(in srgb, var(--wd-danger) 50%, transparent),
+      outlined-container-shape: var(--wd-radius-control),
+    )
+  );
+}
+
+// The completion-rule hint under the buttons
+.notice {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--wd-space);
+  margin: 0;
+  padding: calc(var(--wd-space) * 1.5) calc(var(--wd-space) * 2);
+  border-radius: var(--wd-radius-control);
+  background: color-mix(in srgb, var(--wd-warning) 12%, transparent);
+  color: var(--wd-warning);
+
+  &.ready {
+    background: color-mix(in srgb, var(--wd-success) 12%, transparent);
+    color: var(--wd-success);
+  }
+
+  &.locked {
+    background: color-mix(in srgb, var(--wd-text-secondary) 12%, transparent);
+    color: var(--wd-text-secondary);
+  }
+}
+
+// ---- Work items and parts ----
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--wd-space) * 3);
+  align-items: start;
+}
+
+.empty {
+  margin: 0 0 calc(var(--wd-space) * 2);
+  color: var(--wd-text-secondary);
+}
+
+.work-list {
+  list-style: none;
+  margin: 0 0 calc(var(--wd-space) * 2);
+  padding: 0;
+  display: grid;
+  gap: var(--wd-space);
+}
+
+.table-scroll {
+  overflow-x: auto;
+  margin-bottom: calc(var(--wd-space) * 2);
+}
+
+.parts {
+  width: 100%;
+  border-collapse: collapse;
+
+  th,
+  td {
+    padding: var(--wd-space);
+    text-align: left;
+    border-bottom: 1px solid var(--wd-card-edge);
+  }
+
+  thead th {
+    color: var(--wd-text-secondary);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  tfoot th,
+  tfoot td {
+    border-bottom: none;
+    font-weight: 700;
+  }
+
+  .number {
+    text-align: right;
+  }
+
+  .action {
+    width: 48px;
+    padding: 0;
+  }
+}
+
+.delete {
+  color: var(--wd-text-secondary);
+
+  &:hover,
+  &:focus-visible {
+    color: var(--wd-danger-text);
+  }
+}
+
+@media (max-width: 1023px) {
+  .columns,
+  .summary {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 599px) {
+  .card {
+    padding: calc(var(--wd-space) * 2);
+  }
+
+  .figures {
+    gap: calc(var(--wd-space) * 3);
+  }
+}
