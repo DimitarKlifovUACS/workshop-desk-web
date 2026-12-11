@@ -1,0 +1,45 @@
+<mat-sidenav-container class="shell">
+  <mat-sidenav
+    #sidenav
+    class="sidebar"
+    [class.sidebar-drawer]="!isDesktop()"
+    [mode]="isDesktop() ? 'side' : 'over'"
+    [opened]="isDesktop()"
+  >
+    <div class="brand">
+      <mat-icon class="brand-icon" aria-hidden="true">car_repair</mat-icon>
+      <span>Workshop Desk</span>
+    </div>
+
+    <mat-nav-list aria-label="Main menu">
+      @for (item of navItems; track item.link) {
+        <a
+          mat-list-item
+          [routerLink]="item.link"
+          routerLinkActive
+          #link="routerLinkActive"
+          [activated]="link.isActive"
+          (click)="closeOnMobile(sidenav)"
+        >
+          <mat-icon matListItemIcon class="nav-icon" aria-hidden="true">{{ item.icon }}</mat-icon>
+          <span matListItemTitle>{{ item.label }}</span>
+        </a>
+      }
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content class="main-area">
+    <mat-toolbar class="topbar">
+      @if (!isDesktop()) {
+        <button mat-icon-button type="button" aria-label="Open menu" (click)="sidenav.open()">
+          <mat-icon>menu</mat-icon>
+        </button>
+      }
+      <h1 class="page-title">{{ pageTitle() }}</h1>
+    </mat-toolbar>
+
+    <main class="content">
+      <router-outlet />
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>
