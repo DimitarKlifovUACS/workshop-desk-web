@@ -2,6 +2,7 @@ import { Component, computed, input, output } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { RouterLink } from '@angular/router';
 import { WorkItem, WorkItemStatus } from '../../../core/models';
 import { StatusBadge } from '../../../shared/status-badge/status-badge';
 
@@ -21,14 +22,15 @@ const STATUS_NAMES: Record<WorkItemStatus, string> = {
  */
 @Component({
   selector: 'app-work-item-card',
-  imports: [MatButtonModule, MatIconModule, MatTooltipModule, StatusBadge],
+  imports: [RouterLink, MatButtonModule, MatIconModule, MatTooltipModule, StatusBadge],
   templateUrl: './work-item-card.html',
   styleUrl: './work-item-card.scss',
 })
 export class WorkItemCard {
   readonly item = input.required<WorkItem>();
   readonly locked = input(false); // completed order: nothing can change
-  readonly showPlate = input(false); // on the board, show which car the work is for
+  readonly showPlate = input(false); // on the board, show which car the work is for (links to the order)
+  readonly allowDelete = input(true); // the board only moves cards; deleting is done on the order page
 
   readonly moveTo = output<WorkItemStatus>();
   readonly remove = output<void>();

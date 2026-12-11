@@ -2,7 +2,9 @@
   <div class="top">
     <app-status-badge [status]="item().status" />
     @if (showPlate()) {
-      <span class="plate">{{ item().licensePlate }} · Order #{{ item().orderId }}</span>
+      <a class="plate" [routerLink]="['/orders', item().orderId]"
+        >{{ item().licensePlate }} · Order #{{ item().orderId }}</a
+      >
     }
   </div>
 
@@ -38,17 +40,19 @@
           <mat-icon>arrow_forward</mat-icon>
         </button>
       }
-      <span class="spacer"></span>
-      <button
-        mat-icon-button
-        type="button"
-        class="delete"
-        [attr.aria-label]="'Delete ' + item().description"
-        matTooltip="Delete"
-        (click)="remove.emit()"
-      >
-        <mat-icon>delete</mat-icon>
-      </button>
+      @if (allowDelete()) {
+        <span class="spacer"></span>
+        <button
+          mat-icon-button
+          type="button"
+          class="delete"
+          [attr.aria-label]="'Delete ' + item().description"
+          matTooltip="Delete"
+          (click)="remove.emit()"
+        >
+          <mat-icon>delete</mat-icon>
+        </button>
+      }
     </div>
   }
 </article>
