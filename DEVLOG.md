@@ -13,3 +13,5 @@
 **11 Dec 2026** — Allowed the app to use the API in Auth0; Google login now works end to end. Claude built the vehicles list (search, paging) with add and delete, plus the reusable PageState, ConfirmDialog and VehicleForm components.
 
 **11 Dec 2026** — Claude built the vehicle detail page (/vehicles/:id) and the order page (/orders/:id) with work items, parts, totals, the completion rule and the locked state, plus StatusBadge, MoneyTotal and WorkItemCard. 80 tests.
+
+**11 Dec 2026** — Found and fixed (with Claude) error messages showing after adding a work item. Claude built the drag-and-drop workshop board with optimistic moves and rollback. 89 tests.
