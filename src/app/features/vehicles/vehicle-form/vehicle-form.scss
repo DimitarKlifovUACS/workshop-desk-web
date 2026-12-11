@@ -1,0 +1,51 @@
+@use '@angular/material' as mat;
+
+:host {
+  display: block;
+
+  @include mat.form-field-overrides(
+    (
+      outlined-container-shape: var(--wd-radius-control),
+      outlined-focus-outline-color: var(--wd-accent),
+    )
+  );
+  @include mat.progress-spinner-overrides(
+    (
+      active-indicator-color: var(--wd-text),
+    )
+  );
+}
+
+// Two columns on wider screens, one on phones
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: calc(var(--wd-space) * 2);
+}
+
+.form-error {
+  margin: 0 0 calc(var(--wd-space) * 2);
+  padding: var(--wd-space) calc(var(--wd-space) * 2);
+  border-radius: var(--wd-radius-control);
+  background: rgba(227, 26, 26, 0.12); // danger colour, light
+  color: var(--wd-danger-text);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--wd-space);
+  margin-top: var(--wd-space);
+
+  mat-spinner {
+    display: inline-block;
+    margin-right: var(--wd-space);
+    vertical-align: middle;
+  }
+}
+
+@media (max-width: 599px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

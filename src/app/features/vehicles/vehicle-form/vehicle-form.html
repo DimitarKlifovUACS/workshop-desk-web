@@ -1,0 +1,73 @@
+<form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  @if (formError()) {
+    <p class="form-error" role="alert">{{ formError() }}</p>
+  }
+
+  <div class="grid">
+    <mat-form-field appearance="outline">
+      <mat-label>License plate</mat-label>
+      <input matInput formControlName="licensePlate" autocomplete="off" />
+      @if (form.controls.licensePlate.hasError('server')) {
+        <mat-error>{{ form.controls.licensePlate.getError('server') }}</mat-error>
+      } @else if (form.controls.licensePlate.hasError('required')) {
+        <mat-error>The license plate is required.</mat-error>
+      } @else if (form.controls.licensePlate.hasError('maxlength')) {
+        <mat-error>At most 20 characters.</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Owner</mat-label>
+      <input matInput formControlName="ownerName" autocomplete="name" />
+      @if (form.controls.ownerName.hasError('server')) {
+        <mat-error>{{ form.controls.ownerName.getError('server') }}</mat-error>
+      } @else if (form.controls.ownerName.hasError('required')) {
+        <mat-error>The owner's name is required.</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Make</mat-label>
+      <input matInput formControlName="make" placeholder="e.g. BMW" />
+      @if (form.controls.make.hasError('server')) {
+        <mat-error>{{ form.controls.make.getError('server') }}</mat-error>
+      } @else if (form.controls.make.hasError('required')) {
+        <mat-error>The make is required.</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Model</mat-label>
+      <input matInput formControlName="model" placeholder="e.g. 320i" />
+      @if (form.controls.model.hasError('server')) {
+        <mat-error>{{ form.controls.model.getError('server') }}</mat-error>
+      } @else if (form.controls.model.hasError('required')) {
+        <mat-error>The model is required.</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Year</mat-label>
+      <input matInput type="number" formControlName="year" [min]="minYear" [max]="maxYear" />
+      @if (form.controls.year.hasError('server')) {
+        <mat-error>{{ form.controls.year.getError('server') }}</mat-error>
+      } @else if (form.controls.year.hasError('required')) {
+        <mat-error>The year is required.</mat-error>
+      } @else if (form.controls.year.hasError('min') || form.controls.year.hasError('max')) {
+        <mat-error>Enter a year between {{ minYear }} and {{ maxYear }}.</mat-error>
+      }
+    </mat-form-field>
+  </div>
+
+  <div class="actions">
+    <button mat-button type="button" (click)="cancelled.emit()" [disabled]="saving()">Cancel</button>
+    <button mat-flat-button type="submit" [disabled]="saving()">
+      @if (saving()) {
+        <mat-spinner diameter="18" aria-hidden="true" />
+        Saving…
+      } @else {
+        {{ submitLabel() }}
+      }
+    </button>
+  </div>
+</form>

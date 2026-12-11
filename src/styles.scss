@@ -38,6 +38,7 @@ html {
   --wd-success: #01b574;
   --wd-danger: #e31a1a;
   --wd-warning: #ffb547;
+  --wd-danger-text: #ff8a8a; // lighter red for error text: #e31a1a is too dark to read on navy
 
   // Text
   --wd-text: #ffffff;
@@ -67,6 +68,25 @@ body {
   margin: 0;
   height: 100%;
 }
+// Dialogs and snack bars (pop-up messages) are drawn outside the page, so they are styled here, once
+html {
+  @include mat.dialog-overrides(
+    (
+      container-color: var(--wd-bg-end),
+      container-shape: var(--wd-radius-card),
+      subhead-color: var(--wd-text),
+      supporting-text-color: var(--wd-text-secondary),
+    )
+  );
+  @include mat.snack-bar-overrides(
+    (
+      container-color: var(--wd-bg-end),
+      supporting-text-color: var(--wd-text),
+      button-color: var(--wd-accent),
+    )
+  );
+}
+
 // Text only for screen readers (e.g. a table caption), invisible on screen
 .visually-hidden {
   position: absolute;
