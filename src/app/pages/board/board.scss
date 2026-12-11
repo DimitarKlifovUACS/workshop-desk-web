@@ -1,16 +1,96 @@
-// Temporary placeholder card until the real page is built
-.placeholder {
-  padding: calc(var(--wd-space) * 3);
+.intro {
+  margin: 0 0 calc(var(--wd-space) * 2);
+  color: var(--wd-text-secondary);
+}
+
+.empty-link {
+  color: var(--wd-accent-text);
+}
+
+// Three equal columns; on smaller screens they scroll sideways instead of getting too narrow
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(280px, 1fr));
+  gap: calc(var(--wd-space) * 2);
+  align-items: start;
+  overflow-x: auto;
+  padding-bottom: var(--wd-space);
+}
+
+.column {
   border-radius: var(--wd-radius-card);
   background: var(--wd-card-bg);
   border: 1px solid var(--wd-card-edge);
+  padding: calc(var(--wd-space) * 2);
+}
+
+.column-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: calc(var(--wd-space) * 2);
 
   h2 {
-    margin-top: 0;
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
   }
+}
 
-  p {
-    margin-bottom: 0;
-    color: var(--wd-text-secondary);
+.count {
+  min-width: 24px;
+  padding: 2px var(--wd-space);
+  border-radius: var(--wd-radius-control);
+  background: color-mix(in srgb, var(--wd-accent) 20%, transparent);
+  color: var(--wd-accent-text);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--wd-space);
+  min-height: 120px; // an empty column is still big enough to drop into
+}
+
+.card-slot {
+  cursor: grab;
+
+  // while the move is being saved the card is a little faded
+  &.saving {
+    opacity: 0.6;
   }
+}
+
+.column-empty {
+  display: grid;
+  place-items: center;
+  min-height: 100px;
+  border: 1px dashed var(--wd-card-edge);
+  border-radius: var(--wd-radius-control);
+  color: var(--wd-text-secondary);
+  font-size: 0.875rem;
+}
+
+// Where the card will land while dragging
+.placeholder {
+  min-height: 100px;
+  border: 2px dashed var(--wd-accent);
+  border-radius: var(--wd-radius-control);
+  background: color-mix(in srgb, var(--wd-accent) 8%, transparent);
+}
+
+// The card being dragged (it is moved to the end of <body>, so these are global CDK classes)
+:host ::ng-deep .cdk-drag-preview {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  border-radius: var(--wd-radius-control);
+}
+
+:host ::ng-deep .cdk-drag-animating,
+.cards.cdk-drop-list-dragging .card-slot:not(.cdk-drag-placeholder) {
+  transition: transform 200ms ease;
 }

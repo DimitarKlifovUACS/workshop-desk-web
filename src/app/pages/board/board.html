@@ -1,4 +1,53 @@
-<section class="placeholder">
-  <h2>Workshop board</h2>
-  <p>The drag-and-drop board (To do / In progress / Done) will be shown here.</p>
-</section>
+<p class="intro">
+  Drag a card to another column, or use its arrow buttons. Showing the work of all open orders.
+</p>
+
+<app-page-state
+  [loading]="store.loading()"
+  [error]="store.error()"
+  [empty]="store.isEmpty()"
+  emptyText="No work to do: there are no work items on open orders."
+  (retry)="store.load()"
+>
+  <a emptyAction class="empty-link" routerLink="/vehicles">Open an order from a vehicle</a>
+
+  <!-- cdkDropListGroup connects the three lists, so cards can be dragged between them -->
+  <div class="board" cdkDropListGroup>
+    @for (column of columns; track column.status) {
+      <section class="column" [attr.aria-labelledby]="'column-' + column.status">
+        <header class="column-header">
+          <h2 [id]="'column-' + column.status">{{ column.title }}</h2>
+          <span class="count" [attr.aria-label]="column.items().length + ' cards'">{{
+            column.items().length
+          }}</span>
+        </header>
+
+        <ul
+          class="cards"
+          cdkDropList
+          [cdkDropListData]="column.status"
+          (cdkDropListDropped)="drop($event)"
+        >
+          @for (item of column.items(); track item.id) {
+            <li
+              cdkDrag
+              [cdkDragData]="item"
+              class="card-slot"
+              [class.saving]="store.saving().has(item.id)"
+            >
+              <app-work-item-card
+                [item]="item"
+                [showPlate]="true"
+                [allowDelete]="false"
+                (moveTo)="store.move(item.id, $event)"
+              />
+              <div *cdkDragPlaceholder class="placeholder"></div>
+            </li>
+          } @empty {
+            <li class="column-empty">Drop a card here</li>
+          }
+        </ul>
+      </section>
+    }
+  </div>
+</app-page-state>
