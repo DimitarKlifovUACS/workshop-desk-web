@@ -15,3 +15,5 @@
 **11 Dec 2026** — Claude built the vehicle detail page (/vehicles/:id) and the order page (/orders/:id) with work items, parts, totals, the completion rule and the locked state, plus StatusBadge, MoneyTotal and WorkItemCard. 80 tests.
 
 **11 Dec 2026** — Found and fixed (with Claude) error messages showing after adding a work item. Claude built the drag-and-drop workshop board with optimistic moves and rollback. 89 tests.
+
+**11 Dec 2026** — Claude added Chart.js with the reusable RevenueChart (with a table for accessibility), the revenue page and the dashboard with four stat tiles. 98 tests.
