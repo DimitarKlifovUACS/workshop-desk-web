@@ -39,6 +39,7 @@ Not used unless I decide otherwise: NgRx, Tailwind or other CSS/UI libraries, ot
 | Route | Page |
 |---|---|
 | `/login` | Sign-in with "Login with Google" (the only public page) |
+| `/dashboard` | Home page, the first page after login: 4 stat tiles (vehicles, open orders, work items in progress, revenue this month) + revenue area chart |
 | `/vehicles` | Vehicle list (search + pagination), add/delete |
 | `/vehicles/:id` | Vehicle detail + order history, open a new order |
 | `/orders/:id` | Order detail: work items, parts, totals, completion rule |
@@ -47,6 +48,43 @@ Not used unless I decide otherwise: NgRx, Tailwind or other CSS/UI libraries, ot
 | `**` | Not-found page |
 
 Planned reusable components: PageState (loading/empty/error), StatusBadge, ConfirmDialog, VehicleForm, WorkItemCard, MoneyTotal, RevenueChart.
+
+## Design (follow these; do not propose a different style)
+
+Inspired by the "Vision UI" dark dashboard style: take the look (colours, cards, layout), **never its images, logo or code**.
+
+**Colours** — defined once as SCSS variables / CSS custom properties and used everywhere; no hex codes scattered through components.
+
+| Role | Colour |
+|---|---|
+| Page background | `#060B26` → `#0B1437` (dark navy gradient) |
+| Card | semi-transparent navy, e.g. `rgba(17, 28, 68, 0.75)` |
+| Accent (buttons, active menu item, links, focus) | `#0075FF` |
+| Success / up | `#01B574` |
+| Danger / down / errors | `#E31A1A` |
+| Warning | `#FFB547` |
+| Main text | `#FFFFFF` |
+| Secondary text | `#A0AEC0` (not fainter: it must stay readable) |
+
+**Statuses** — fixed colours, **always with a text label** (never colour alone): work items `TODO` grey-blue, `IN_PROGRESS` amber, `DONE` green; orders `OPEN` blue, `COMPLETED` green.
+
+**Theme** — Angular Material dark theme with the palette above. Dark only for now; because every colour goes through the variables, a light theme can be added later (nice-to-have).
+
+**Cards** — "glass" look: semi-transparent gradient background, rounded corners, no harsh borders. Keep it light: **no `backdrop-filter: blur` everywhere** (slow, barely visible on a plain background); at most on one element such as the sidebar.
+
+**Scales**
+- Spacing: multiples of 8px.
+- Corners: 20px for cards, 12px for buttons and inputs.
+- Font: one font, Plus Jakarta Sans (Google Fonts).
+
+**Layout and responsive**
+- Sidebar menu on the left with icons and a highlighted active item; content is a grid of cards.
+- Sidebar always visible at ≥ 1024px; below that a slide-in drawer opened by a menu button (`mat-sidenav`).
+- Stat tiles: 4 per row on desktop, 2 on tablet, 1 on phone.
+
+**Charts** — soft look: area chart with a gradient fill under the line, thin bars, rings for percentages (Chart.js).
+
+**Accessibility on dark** — text contrast at least 4.5:1, a clearly visible blue keyboard focus outline, and subtle animations only, switched off when the user prefers reduced motion (`prefers-reduced-motion`).
 
 ## Course requirements (keep checking against these)
 
