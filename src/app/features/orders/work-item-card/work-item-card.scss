@@ -1,0 +1,72 @@
+:host {
+  display: block;
+}
+
+.card {
+  padding: calc(var(--wd-space) * 2);
+  border-radius: var(--wd-radius-control);
+  background: color-mix(in srgb, var(--wd-bg-start) 55%, transparent);
+  border: 1px solid var(--wd-card-edge);
+}
+
+// Finished work is a little quieter
+.card.done .description {
+  color: var(--wd-text-secondary);
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--wd-space);
+}
+
+.plate {
+  color: var(--wd-text-secondary);
+  font-size: 0.75rem;
+}
+
+.description {
+  margin: var(--wd-space) 0 4px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  color: var(--wd-text-secondary);
+  font-size: 0.875rem;
+
+  mat-icon {
+    width: 16px;
+    height: 16px;
+    font-size: 16px;
+
+    &:not(:first-child) {
+      margin-left: calc(var(--wd-space) * 1.5);
+    }
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  margin: var(--wd-space) -8px -8px;
+  color: var(--wd-text-secondary);
+}
+
+.forward {
+  color: var(--wd-accent-text);
+}
+
+.spacer {
+  flex: 1;
+}
+
+.delete:hover,
+.delete:focus-visible {
+  color: var(--wd-danger-text);
+}

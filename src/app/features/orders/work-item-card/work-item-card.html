@@ -1,0 +1,54 @@
+<article class="card" [class.done]="item().status === 'DONE'">
+  <div class="top">
+    <app-status-badge [status]="item().status" />
+    @if (showPlate()) {
+      <span class="plate">{{ item().licensePlate }} · Order #{{ item().orderId }}</span>
+    }
+  </div>
+
+  <h3 class="description">{{ item().description }}</h3>
+
+  <p class="meta">
+    <mat-icon aria-hidden="true">person</mat-icon>{{ item().mechanicName }}
+    <mat-icon aria-hidden="true">schedule</mat-icon>{{ item().estimatedHours }} h
+  </p>
+
+  @if (!locked()) {
+    <div class="actions">
+      @if (previous(); as previous) {
+        <button
+          mat-icon-button
+          type="button"
+          [attr.aria-label]="'Move ' + item().description + ' back to ' + statusName(previous)"
+          [matTooltip]="'Back to ' + statusName(previous)"
+          (click)="moveTo.emit(previous)"
+        >
+          <mat-icon>arrow_back</mat-icon>
+        </button>
+      }
+      @if (next(); as next) {
+        <button
+          mat-icon-button
+          type="button"
+          class="forward"
+          [attr.aria-label]="'Move ' + item().description + ' to ' + statusName(next)"
+          [matTooltip]="'Move to ' + statusName(next)"
+          (click)="moveTo.emit(next)"
+        >
+          <mat-icon>arrow_forward</mat-icon>
+        </button>
+      }
+      <span class="spacer"></span>
+      <button
+        mat-icon-button
+        type="button"
+        class="delete"
+        [attr.aria-label]="'Delete ' + item().description"
+        matTooltip="Delete"
+        (click)="remove.emit()"
+      >
+        <mat-icon>delete</mat-icon>
+      </button>
+    </div>
+  }
+</article>
