@@ -8,7 +8,9 @@ import {
 import { MatIconRegistry } from '@angular/material/icon';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import {
+  AbstractSecurityStorage,
   authInterceptor,
+  DefaultLocalStorageService,
   provideAuth,
   withAppInitializerAuthCheck,
 } from 'angular-auth-oidc-client';
@@ -23,6 +25,10 @@ export const appConfig: ApplicationConfig = {
     // Login: on startup, finish a returning Auth0 sign-in (the ?code= in the URL) or restore the session,
     // before any route guard runs
     provideAuth({ config: authConfig }, withAppInitializerAuthCheck()),
+    // Keep the login state in localStorage instead of the default sessionStorage. Safari on iPhone/iPad
+    // can come back from the Google sign-in in a different tab, where sessionStorage is empty: the
+    // returning ?code= could not be checked and the user landed on /login again.
+    { provide: AbstractSecurityStorage, useClass: DefaultLocalStorageService },
     // HttpClient for calling the API (fetch: the browser's modern request API).
     // authInterceptor adds "Authorization: Bearer <token>" to requests to our API (secureRoutes in authConfig)
     provideHttpClient(withFetch(), withInterceptors([authInterceptor()])),
