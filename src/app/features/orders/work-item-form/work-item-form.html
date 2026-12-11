@@ -1,0 +1,36 @@
+<form
+  [formGroup]="form"
+  (ngSubmit)="submit()"
+  novalidate
+  class="inline-form"
+  aria-label="Add a work item"
+>
+  <mat-form-field appearance="outline" class="wide">
+    <mat-label>Work to do</mat-label>
+    <input matInput formControlName="description" placeholder="e.g. Replace brake pads" />
+    @if (form.controls.description.hasError('required')) {
+      <mat-error>Describe the work.</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Mechanic</mat-label>
+    <input matInput formControlName="mechanicName" />
+    @if (form.controls.mechanicName.hasError('required')) {
+      <mat-error>Who does it?</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="narrow">
+    <mat-label>Hours</mat-label>
+    <input matInput type="number" formControlName="estimatedHours" min="0.1" step="0.5" />
+    @if (form.controls.estimatedHours.invalid) {
+      <mat-error>At least 0.1</mat-error>
+    }
+  </mat-form-field>
+
+  <button mat-flat-button type="submit" class="add-button" [disabled]="saving()">
+    <mat-icon aria-hidden="true">add</mat-icon>
+    {{ saving() ? 'Adding…' : 'Add' }}
+  </button>
+</form>

@@ -1,0 +1,44 @@
+@use '@angular/material' as mat;
+
+:host {
+  display: block;
+
+  @include mat.form-field-overrides(
+    (
+      outlined-container-shape: var(--wd-radius-control),
+      outlined-focus-outline-color: var(--wd-accent),
+    )
+  );
+}
+
+// Fields side by side; they wrap onto new lines when there is not enough room
+.inline-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  column-gap: var(--wd-space);
+}
+
+.wide {
+  flex: 2 1 220px;
+}
+
+mat-form-field {
+  flex: 1 1 140px;
+}
+
+.narrow {
+  flex: 0 1 100px;
+}
+
+.add-button {
+  height: 56px; // same height as the fields
+
+  @include mat.button-overrides(
+    (
+      filled-container-color: var(--wd-accent),
+      filled-label-text-color: var(--wd-text),
+      filled-container-shape: var(--wd-radius-control),
+    )
+  );
+}
