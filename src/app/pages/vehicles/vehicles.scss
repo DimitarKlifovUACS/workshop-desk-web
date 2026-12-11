@@ -1,16 +1,103 @@
-// Temporary placeholder card until the real page is built
-.placeholder {
-  padding: calc(var(--wd-space) * 3);
+@use '@angular/material' as mat;
+
+.card {
   border-radius: var(--wd-radius-card);
   background: var(--wd-card-bg);
   border: 1px solid var(--wd-card-edge);
+  padding: calc(var(--wd-space) * 3);
+
+  // Material table, paginator and search field blend into the glass card
+  @include mat.table-overrides(
+    (
+      background-color: transparent,
+      header-headline-color: var(--wd-text-secondary),
+      row-item-label-text-color: var(--wd-text),
+      row-item-outline-color: var(--wd-card-edge),
+    )
+  );
+  @include mat.paginator-overrides(
+    (
+      container-background-color: transparent,
+      container-text-color: var(--wd-text-secondary),
+    )
+  );
+  @include mat.form-field-overrides(
+    (
+      outlined-container-shape: var(--wd-radius-control),
+      outlined-outline-color: var(--wd-card-edge),
+      outlined-focus-outline-color: var(--wd-accent),
+    )
+  );
+}
+
+.card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--wd-space) * 2);
+  margin-bottom: calc(var(--wd-space) * 2);
 
   h2 {
-    margin-top: 0;
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  color: var(--wd-text-secondary);
+  font-size: 0.875rem;
+}
+
+.search {
+  width: 320px;
+  max-width: 100%;
+}
+
+// On small screens the table scrolls sideways instead of squashing the columns
+.table-scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: 560px;
+}
+
+th {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.plate {
+  color: var(--wd-accent);
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.tag {
+  margin-left: var(--wd-space);
+  padding: 2px var(--wd-space);
+  border-radius: var(--wd-radius-control);
+  background: rgba(255, 181, 71, 0.15); // warning colour, light
+  color: var(--wd-warning);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+@media (max-width: 599px) {
+  .card {
+    padding: calc(var(--wd-space) * 2);
   }
 
-  p {
-    margin-bottom: 0;
-    color: var(--wd-text-secondary);
+  .search {
+    width: 100%;
   }
 }

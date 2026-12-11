@@ -67,6 +67,16 @@ body {
   margin: 0;
   height: 100%;
 }
+// Text only for screen readers (e.g. a table caption), invisible on screen
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 // Keyboard focus: a clearly visible blue outline on whatever has focus.
 // :focus-visible only shows it for keyboard users (not after a mouse click).
 :focus-visible {
