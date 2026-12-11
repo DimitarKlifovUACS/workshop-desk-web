@@ -55,6 +55,7 @@ export class RevenueChart {
           borderColor: accent,
           borderWidth: 3,
           tension: 0.4, // soft curve
+          cubicInterpolationMode: 'monotone', // never curve past the real values (no dip below €0)
           pointRadius: 0,
           pointHoverRadius: 5,
           pointBackgroundColor: accent,
