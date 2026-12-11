@@ -2,32 +2,53 @@
   <header class="card-header">
     <div>
       <h2>All vehicles</h2>
-      <p class="subtitle">{{ store.total() }} {{ store.total() === 1 ? 'vehicle' : 'vehicles' }} registered</p>
+      <p class="subtitle">
+        {{ store.total() }} {{ store.total() === 1 ? 'vehicle' : 'vehicles' }} registered
+      </p>
     </div>
 
-    <mat-form-field appearance="outline" class="search" subscriptSizing="dynamic">
-      <mat-label>Search</mat-label>
-      <mat-icon matPrefix aria-hidden="true">search</mat-icon>
-      <input
-        matInput
-        type="search"
-        placeholder="Plate, owner, make or model"
-        [value]="store.search()"
-        (input)="onSearch($event)"
-      />
-    </mat-form-field>
+    <div class="header-tools">
+      <mat-form-field appearance="outline" class="search" subscriptSizing="dynamic">
+        <mat-label>Search</mat-label>
+        <mat-icon matPrefix aria-hidden="true">search</mat-icon>
+        <input
+          matInput
+          type="search"
+          placeholder="Plate, owner, make or model"
+          [value]="store.search()"
+          (input)="onSearch($event)"
+        />
+      </mat-form-field>
+      <button mat-flat-button type="button" class="add-button" (click)="addVehicle()">
+        <mat-icon aria-hidden="true">add</mat-icon>
+        Add vehicle
+      </button>
+    </div>
   </header>
 
   <app-page-state
     [loading]="store.loading()"
     [error]="store.error()"
     [empty]="store.isEmpty()"
-    [emptyText]="store.search() ? 'No vehicles match &quot;' + store.search() + '&quot;.' : 'No vehicles registered yet.'"
+    [emptyText]="
+      store.search()
+        ? 'No vehicles match &quot;' + store.search() + '&quot;.'
+        : 'No vehicles registered yet.'
+    "
     (retry)="store.reload()"
   >
+    @if (!store.search()) {
+      <button emptyAction mat-flat-button type="button" class="add-button" (click)="addVehicle()">
+        <mat-icon aria-hidden="true">add</mat-icon>
+        Add the first vehicle
+      </button>
+    }
+
     <div class="table-scroll">
       <table mat-table [dataSource]="store.vehicles()">
-        <caption class="visually-hidden">Vehicles</caption>
+        <caption class="visually-hidden">
+          Vehicles
+        </caption>
 
         <ng-container matColumnDef="licensePlate">
           <th mat-header-cell *matHeaderCellDef scope="col">Plate</th>
@@ -53,6 +74,24 @@
             @if (vehicle.old) {
               <span class="tag">Pre-2020</span>
             }
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef scope="col">
+            <span class="visually-hidden">Actions</span>
+          </th>
+          <td mat-cell *matCellDef="let vehicle" class="actions-cell">
+            <button
+              mat-icon-button
+              type="button"
+              class="delete-button"
+              [attr.aria-label]="'Delete ' + vehicle.licensePlate"
+              matTooltip="Delete"
+              (click)="deleteVehicle(vehicle)"
+            >
+              <mat-icon>delete</mat-icon>
+            </button>
           </td>
         </ng-container>
 

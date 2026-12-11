@@ -1,6 +1,7 @@
 import { computed, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { of } from 'rxjs';
 import { Vehicle } from '../../core/models';
 import { VehiclesStore } from '../../features/vehicles/vehicles.store';
 import { Vehicles } from './vehicles';
@@ -27,7 +28,21 @@ function fakeStore() {
     setSearch: vi.fn(),
     setPage: vi.fn(),
     reload: vi.fn(),
+    createVehicle: vi.fn(),
+    deleteVehicle: vi.fn(() => of(undefined)),
   };
+}
+
+/** Clicks a button in the open dialog (dialogs are drawn outside the component, in document.body). */
+async function clickDialogButton(text: string): Promise<void> {
+  await new Promise((resolve) => setTimeout(resolve));
+  // A closed dialog can still be in the page while it animates away, so use the newest one
+  const dialogs = document.querySelectorAll('mat-dialog-container');
+  const newest = dialogs[dialogs.length - 1];
+  const buttons = Array.from(newest.querySelectorAll<HTMLButtonElement>('mat-dialog-actions button'));
+  buttons.find((button) => button.textContent?.includes(text))?.click();
+  // The result arrives after the closing animation (a timer in the test browser), so wait a little
+  await new Promise((resolve) => setTimeout(resolve, 300));
 }
 
 describe('Vehicles page', () => {
@@ -70,6 +85,19 @@ describe('Vehicles page', () => {
     input.dispatchEvent(new Event('input'));
 
     expect(store.setSearch).toHaveBeenCalledWith('bmw');
+  });
+
+  it('deletes a vehicle only after the user confirms', async () => {
+    const element = await render();
+    const deleteButton = element.querySelector('button[aria-label="Delete GHI-789"]') as HTMLButtonElement;
+
+    deleteButton.click();
+    await clickDialogButton('Cancel');
+    expect(store.deleteVehicle).not.toHaveBeenCalled();
+
+    deleteButton.click();
+    await clickDialogButton('Delete');
+    expect(store.deleteVehicle).toHaveBeenCalledWith(3);
   });
 
   it('shows the empty message for a search without results', async () => {

@@ -1,9 +1,9 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
-import { catchError, debounceTime, map, of, switchMap, tap } from 'rxjs';
+import { Observable, catchError, debounceTime, map, of, switchMap, tap } from 'rxjs';
 import { toApiError } from '../../core/api/api-error';
 import { WorkshopApi } from '../../core/api/workshop-api';
-import { Vehicle } from '../../core/models';
+import { NewVehicle, Vehicle } from '../../core/models';
 
 /**
  * State of the vehicle list, kept in signals (the project's state-management choice).
@@ -78,5 +78,15 @@ export class VehiclesStore {
 
   reload(): void {
     this.reloadCount.update((count) => count + 1);
+  }
+
+  /** Creates a vehicle and refreshes the list. Errors are left to the caller (the form shows them). */
+  createVehicle(vehicle: NewVehicle): Observable<Vehicle> {
+    return this.api.createVehicle(vehicle).pipe(tap(() => this.reload()));
+  }
+
+  /** Deletes a vehicle and refreshes the list. */
+  deleteVehicle(id: number): Observable<void> {
+    return this.api.deleteVehicle(id).pipe(tap(() => this.reload()));
   }
 }

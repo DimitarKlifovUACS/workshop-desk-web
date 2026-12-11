@@ -85,6 +85,23 @@ describe('VehiclesStore', () => {
     expect(store.vehicles()).toEqual([bmw]);
   });
 
+  it('reloads the list after creating or deleting a vehicle', async () => {
+    const api = TestBed.inject(WorkshopApi) as unknown as Record<string, unknown>;
+    api['createVehicle'] = vi.fn(() => of(bmw));
+    api['deleteVehicle'] = vi.fn(() => of(undefined));
+    const store = TestBed.inject(VehiclesStore);
+    await settle();
+    getVehicles.mockClear();
+
+    store.createVehicle({ licensePlate: 'NEW-1', ownerName: 'A', make: 'B', model: 'C', year: 2020 }).subscribe();
+    await settle();
+    expect(getVehicles).toHaveBeenCalledTimes(1);
+
+    store.deleteVehicle(1).subscribe();
+    await settle();
+    expect(getVehicles).toHaveBeenCalledTimes(2);
+  });
+
   it('is empty only after loading finished without results', async () => {
     getVehicles.mockReturnValue(of(page([])));
     const store = TestBed.inject(VehiclesStore);

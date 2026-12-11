@@ -51,9 +51,42 @@
   font-size: 0.875rem;
 }
 
+.header-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--wd-space) * 2);
+}
+
 .search {
   width: 320px;
   max-width: 100%;
+}
+
+.add-button {
+  height: 48px;
+
+  @include mat.button-overrides(
+    (
+      filled-container-color: var(--wd-accent),
+      filled-label-text-color: var(--wd-text),
+      filled-container-shape: var(--wd-radius-control),
+    )
+  );
+}
+
+.actions-cell {
+  width: 56px;
+  text-align: right;
+}
+
+.delete-button {
+  color: var(--wd-text-secondary);
+
+  &:hover,
+  &:focus-visible {
+    color: var(--wd-danger-text);
+  }
 }
 
 // On small screens the table scrolls sideways instead of squashing the columns
@@ -97,7 +130,9 @@ th {
     padding: calc(var(--wd-space) * 2);
   }
 
-  .search {
+  .header-tools,
+  .search,
+  .add-button {
     width: 100%;
   }
 }
