@@ -1,0 +1,16 @@
+# Netlify: how to build and serve the app (read automatically when the site is connected to GitHub)
+
+[build]
+  command = "npm run build"
+  # Angular puts the files the browser needs in dist/<project>/browser
+  publish = "dist/workshop-desk/browser"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# Single-page app: the browser asks for /orders/6, but only index.html exists.
+# Send every unknown path to index.html (status 200, not a redirect); Angular's router then shows the right page.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
