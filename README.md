@@ -1,59 +1,98 @@
-# WorkshopDesk
+# Workshop Desk
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+An Angular web app for running a small car repair workshop: register vehicles, open service orders, track the work on a drag-and-drop workshop board, record parts, and follow monthly revenue. Sign-in is "Login with Google".
 
-## Development server
+Frontend project for the **Internet Programming** course (UACS), built on my own Car Service Workshop REST API.
 
-To start a local development server, run:
+- **Live app:** https://workshop-desk-web.netlify.app
+- **Backend API:** https://workshop-desk-api.onrender.com ([Swagger](https://workshop-desk-api.onrender.com/swagger-ui.html)) · repository: [CarServiceWorkShopAPI](https://github.com/DimitarKlifovUACS/CarServiceWorkShopAPI)
 
-```bash
-ng serve
+> The backend runs on a free plan that sleeps after ~15 minutes without traffic. The first request after that can take up to ~2 minutes; the app shows "Waking up the server…" meanwhile.
+
+## Features
+
+| Page | What it does |
+|---|---|
+| **Login** (`/login`) | "Login with Google" through Auth0 (OpenID Connect). Every other page requires a signed-in user. |
+| **Dashboard** (`/dashboard`) | Four key figures (vehicles, open orders, work in progress, revenue this month), revenue of the last 6 months, newest open orders. |
+| **Vehicles** (`/vehicles`) | Searchable, paged list; add a vehicle (validated form, duplicate plates rejected) and delete with confirmation. |
+| **Vehicle** (`/vehicles/:id`) | Vehicle details and its service order history; open a new order. |
+| **Service order** (`/orders/:id`) | Work items and parts with totals. **Completion rule:** an order can only be completed when every work item is done; the page explains what is still blocking it, and a completed order is locked. |
+| **Workshop board** (`/board`) | All work of open orders in three columns (To do, In progress, Done). Drag cards between columns, or use their arrow buttons (keyboard alternative). Moves are **optimistic**: the card moves at once and rolls back with an explanation if the server refuses. |
+| **Revenue** (`/reports/revenue`) | Revenue of the last 12 months as an area chart, with the same numbers as a table. |
+
+Every data page has loading, empty and error states (with "Try again").
+
+## Tech stack and why
+
+| Area | Choice | Why |
+|---|---|---|
+| Framework | **Angular 22**, standalone components, signals, zoneless, TypeScript strict mode | Course recommendation; built-in router, forms, HTTP and testing |
+| UI | **Angular Material + CDK**, custom dark theme | Accessible components; CDK drag-and-drop for the board |
+| State | **Signal-based store services** | One source of truth per feature without the boilerplate of NgRx (see below) |
+| Login | **Auth0** via `angular-auth-oidc-client` (Authorization Code + PKCE, refresh tokens) | Standard OpenID Connect; no secret in the browser |
+| Charts | **Chart.js** via `ng2-charts` | Simple, widely used, responsive |
+| Tests | **Vitest** (Angular's default unit-test builder) | Fast unit and component tests |
+| Hosting | **Netlify** (frontend), Render + Neon PostgreSQL (backend) | Free plans, deploy from GitHub |
+
+### State management
+
+Each feature has a small store: an injectable service that keeps its state in Angular **signals** and exposes methods. Components only read signals and call methods.
+
+- **Shared stores** (`providedIn: 'root'`) for state that should survive navigation: `VehiclesStore` keeps the search and page when you come back to the list; `RevenueStore`.
+- **Per-page stores** (in the page's `providers`) for state that belongs to one visit: `VehicleDetailStore`, `OrderDetailStore`, `BoardStore`, `DashboardStore`. Each visit starts fresh, so data of a previous vehicle or order never flashes up.
+- Business rules live in the stores as `computed` signals (e.g. `OrderDetailStore.canComplete`, `isLocked`), so they are tested once and the pages only display them.
+
+### Reusable components (`src/app/shared`, `src/app/features`)
+
+`PageState` (loading / empty / error), `ConfirmDialog`, `VehicleForm`, `StatusBadge`, `MoneyTotal`, `WorkItemCard` (order page and board), `RevenueChart` (revenue page and dashboard).
+
+## Project structure
+
+```
+src/app/
+  core/        API service, error handling, models, login (auth config, guards)
+  layout/      shell: sidebar, top bar, responsive drawer
+  shared/      reusable components
+  features/    stores and feature components (vehicles, orders, board, revenue, dashboard)
+  pages/       one folder per route
+src/environments/   API URL and public Auth0 settings (development: local API, production: Render)
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Run locally
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Requirements: Node 24, npm, and the backend running locally (see the [backend README](https://github.com/DimitarKlifovUACS/CarServiceWorkShopAPI)): `docker compose up -d`, then `./mvnw spring-boot:run` (API on http://localhost:8080).
 
 ```bash
-ng generate component component-name
+npm install
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Open http://localhost:4200 and sign in with Google. `npm start` uses `src/environments/environment.development.ts`, which points to the local API; to use the deployed API instead, change `apiUrl` there.
+
+## Tests
 
 ```bash
-ng generate --help
+npm test
 ```
 
-## Building
+Unit tests cover the stores (including the completion rule and the board's optimistic move and rollback), error handling, the API service, guards and the components and pages.
 
-To build the project run:
+## Deployment
 
-```bash
-ng build
-```
+Netlify builds the app from this repository on every push to `main` (settings in `netlify.toml`: `npm run build`, publish `dist/workshop-desk/browser`, and a rule that sends every path to `index.html` so routes like `/orders/6` work on refresh). The Netlify URL is allowed in the backend's CORS setting and in the Auth0 application's callback, logout and web-origin URLs.
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Accessibility
 
-## Running unit tests
+Keyboard-visible focus outline, labelled buttons and form fields, status always shown as text (not colour alone), screen-reader text for the chart plus a table of the same numbers, arrow buttons as the keyboard alternative to dragging, reduced motion respected, text contrast checked on the dark theme.
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Use of AI
 
-```bash
-ng test
-```
+I used **Claude Code** (Anthropic's AI coding assistant) throughout this project. The instruction file it works from is [`CLAUDE.md`](CLAUDE.md), and [`DEVLOG.md`](DEVLOG.md) records day by day what I did and what the AI did.
 
-## Running end-to-end tests
+- **Proposal and plan:** Claude helped me write the proposal and `PLAN.md`; I decided the features, the design and the tech choices.
+- **Backend:** Claude made the backend changes this frontend needed (PostgreSQL, deployment, error format, new endpoints, Auth0), step by step with my approval.
+- **Frontend:** I set up Angular Material, the dark mode and the colour palette myself with Claude explaining each step. After that, at my request, Claude wrote most of the components, pages and tests in small commits, explaining each part; I reviewed them, tested every page in the browser with my own data, and reported bugs that were then fixed.
+- **Design:** I chose the visual direction (inspired by a dark dashboard style); Claude turned my rules into the theme.
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+All decisions about what the app does and how it looks are mine; I can explain every part of the code.
