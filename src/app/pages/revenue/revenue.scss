@@ -1,16 +1,37 @@
-// Temporary placeholder card until the real page is built
-.placeholder {
-  padding: calc(var(--wd-space) * 3);
+.intro {
+  margin: 0 0 calc(var(--wd-space) * 2);
+  color: var(--wd-text-secondary);
+}
+
+.card {
   border-radius: var(--wd-radius-card);
   background: var(--wd-card-bg);
   border: 1px solid var(--wd-card-edge);
+  padding: calc(var(--wd-space) * 3);
 
   h2 {
-    margin-top: 0;
+    margin: 0 0 calc(var(--wd-space) * 2);
+    font-size: 1.125rem;
+    font-weight: 700;
   }
+}
 
-  p {
-    margin-bottom: 0;
-    color: var(--wd-text-secondary);
+// Three figures in a row; one per row on phones
+.figures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(var(--wd-space) * 2);
+  margin-bottom: calc(var(--wd-space) * 2);
+}
+
+@media (max-width: 767px) {
+  .figures {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 599px) {
+  .card {
+    padding: calc(var(--wd-space) * 2);
   }
 }

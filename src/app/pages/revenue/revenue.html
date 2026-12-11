@@ -1,4 +1,32 @@
-<section class="placeholder">
-  <h2>Revenue</h2>
-  <p>The revenue-by-month chart will be shown here.</p>
-</section>
+<p class="intro">
+  Revenue is the value of the parts used in completed orders, by the month the order was completed.
+</p>
+
+<app-page-state
+  [loading]="store.loading()"
+  [error]="store.error()"
+  [empty]="store.isEmpty()"
+  emptyText="No revenue in the last 12 months yet. It appears when an order with parts is completed."
+  (retry)="store.load()"
+>
+  <div class="figures">
+    <section class="card figure">
+      <app-money-total label="Last 12 months" size="large" [amount]="store.total()" />
+    </section>
+    <section class="card figure">
+      <app-money-total label="This month" size="large" [amount]="store.thisMonth()" />
+    </section>
+    <section class="card figure">
+      <app-money-total
+        [label]="'Best month · ' + store.bestMonth().label"
+        size="large"
+        [amount]="store.bestMonth().revenue"
+      />
+    </section>
+  </div>
+
+  <section class="card" aria-labelledby="chart-title">
+    <h2 id="chart-title">Revenue by month</h2>
+    <app-revenue-chart [months]="store.months()" />
+  </section>
+</app-page-state>
