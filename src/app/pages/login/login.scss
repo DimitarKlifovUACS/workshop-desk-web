@@ -43,6 +43,22 @@ h1 {
   color: var(--wd-text-secondary);
 }
 
+.sign-in-error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--wd-space);
+  margin: 0 0 calc(var(--wd-space) * 3);
+  padding: calc(var(--wd-space) * 1.5) calc(var(--wd-space) * 2);
+  border-radius: var(--wd-radius-control);
+  background: color-mix(in srgb, var(--wd-danger) 15%, transparent);
+  color: var(--wd-danger-text);
+  text-align: left;
+
+  mat-icon {
+    flex-shrink: 0;
+  }
+}
+
 .google-button {
   width: 100%;
   height: 48px;

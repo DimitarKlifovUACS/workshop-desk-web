@@ -8,6 +8,13 @@
     <h1 id="login-title">Welcome back</h1>
     <p class="subtitle">Sign in to manage vehicles, service orders and the workshop board.</p>
 
+    @if (failure(); as failure) {
+      <p class="sign-in-error" role="alert">
+        <mat-icon aria-hidden="true">error</mat-icon>
+        <span>{{ failure.message }} <small>({{ failure.code }})</small></span>
+      </p>
+    }
+
     <button mat-flat-button type="button" class="google-button" (click)="loginWithGoogle()">
       <mat-icon aria-hidden="true">login</mat-icon>
       Login with Google

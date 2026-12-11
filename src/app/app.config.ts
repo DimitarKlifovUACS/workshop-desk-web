@@ -12,10 +12,12 @@ import {
   authInterceptor,
   DefaultLocalStorageService,
   provideAuth,
+  PublicEventsService,
   withAppInitializerAuthCheck,
 } from 'angular-auth-oidc-client';
 import { routes } from './app.routes';
 import { authConfig } from './core/auth/auth.config';
+import { SignInResult } from './core/auth/sign-in-result';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -24,6 +26,8 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes, withComponentInputBinding()),
     // Login: on startup, finish a returning Auth0 sign-in (the ?code= in the URL) or restore the session,
     // before any route guard runs
+    // Must come before provideAuth: listens for the result of a returning sign-in (shown on /login if it failed)
+    provideAppInitializer(() => inject(SignInResult).start(inject(PublicEventsService))),
     provideAuth({ config: authConfig }, withAppInitializerAuthCheck()),
     // Keep the login state in localStorage instead of the default sessionStorage. Safari on iPhone/iPad
     // can come back from the Google sign-in in a different tab, where sessionStorage is empty: the
