@@ -20,6 +20,35 @@ html {
   );
 }
 
+// Design tokens: our own colours and sizes (see "Design" in CLAUDE.md).
+// Material's colours come from mat.theme() above; these are the extras Material does not know about.
+// Use them everywhere as var(--wd-...) instead of writing hex codes in components.
+:root {
+  // Page background: dark navy gradient
+  --wd-bg-start: #060b26;
+  --wd-bg-end: #0b1437;
+  --wd-bg-gradient: linear-gradient(160deg, var(--wd-bg-start) 0%, var(--wd-bg-end) 100%);
+
+  // "Glass" cards: semi-transparent navy, with a barely visible edge instead of a harsh border
+  --wd-card-bg: rgba(17, 28, 68, 0.75);
+  --wd-card-edge: rgba(255, 255, 255, 0.06);
+
+  // Accent and status colours
+  --wd-accent: #0075ff;
+  --wd-success: #01b574;
+  --wd-danger: #e31a1a;
+  --wd-warning: #ffb547;
+
+  // Text
+  --wd-text: #ffffff;
+  --wd-text-secondary: #a0aec0;
+
+  // Shapes and spacing
+  --wd-radius-card: 20px;
+  --wd-radius-control: 12px;
+  --wd-space: 8px; // spacing is always a multiple of this: calc(var(--wd-space) * 2) = 16px
+}
+
 body {
   // Default the application to a light color theme. This can be changed to
   // `dark` to enable the dark color theme, or to `light dark` to defer to the
@@ -29,8 +58,9 @@ body {
   // Set a default background, font and text colors for the application using
   // Angular Material's system-level CSS variables. Learn more about these
   // variables at https://material.angular.dev/guide/system-variables
-  background-color: var(--mat-sys-surface);
-  color: var(--mat-sys-on-surface);
+  background: var(--wd-bg-gradient);
+  background-attachment: fixed; // the gradient stays in place while the page scrolls
+  color: var(--wd-text);
   font: var(--mat-sys-body-medium);
 
   // Reset the user agent margin.
