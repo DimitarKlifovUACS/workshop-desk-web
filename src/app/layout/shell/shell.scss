@@ -97,6 +97,24 @@ mat-nav-list {
   font-weight: 600;
 }
 
+.spacer {
+  flex: 1; // pushes the user block to the right
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: var(--wd-space);
+  font-size: 0.875rem;
+  color: var(--wd-text-secondary);
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+
 .content {
   padding: calc(var(--wd-space) * 1) calc(var(--wd-space) * 3) calc(var(--wd-space) * 3);
 }
@@ -109,5 +127,10 @@ mat-nav-list {
 
   .content {
     padding: var(--wd-space);
+  }
+
+  // Not enough room for the name next to the title: keep only the picture and the sign-out button
+  .user-name {
+    display: none;
   }
 }

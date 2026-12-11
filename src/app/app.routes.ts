@@ -1,14 +1,23 @@
 import { Routes } from '@angular/router';
+import { authGuard, guestGuard } from './core/auth/auth.guards';
 import { Shell } from './layout/shell/shell';
 
 /**
  * Every page is lazy-loaded (loadComponent): its code is only downloaded when the page is first opened.
  * `title` is shown in the top bar and in the browser tab.
+ * /login is the only public page; everything inside the shell needs a signed-in user (authGuard).
  */
 export const routes: Routes = [
   {
+    path: 'login',
+    title: 'Sign in',
+    canActivate: [guestGuard],
+    loadComponent: () => import('./pages/login/login').then((m) => m.Login),
+  },
+  {
     path: '',
     component: Shell,
+    canActivate: [authGuard],
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
       {

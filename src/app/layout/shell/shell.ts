@@ -7,6 +7,7 @@ import { MatListModule } from '@angular/material/list';
 import { MatSidenav, MatSidenavModule } from '@angular/material/sidenav';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { OidcSecurityService } from 'angular-auth-oidc-client';
 import { filter, map } from 'rxjs';
 
 interface NavItem {
@@ -37,6 +38,17 @@ interface NavItem {
 })
 export class Shell {
   private readonly router = inject(Router);
+  private readonly oidc = inject(OidcSecurityService);
+
+  /** The signed-in user's name and Google picture (from the ID token / user info). */
+  protected readonly user = toSignal(
+    this.oidc.userData$.pipe(
+      map(({ userData }) => ({
+        name: (userData?.name as string | undefined) ?? 'Signed in',
+        picture: userData?.picture as string | undefined,
+      })),
+    ),
+  );
 
   protected readonly navItems: NavItem[] = [
     { label: 'Dashboard', icon: 'home', link: '/dashboard' },
@@ -67,6 +79,11 @@ export class Shell {
     if (!this.isDesktop()) {
       sidenav.close();
     }
+  }
+
+  /** Signs out at the app and at Auth0, then Auth0 sends the user back to the app (and the guard to /login). */
+  protected logout(): void {
+    this.oidc.logoff().subscribe();
   }
 
   private currentTitle(): string {

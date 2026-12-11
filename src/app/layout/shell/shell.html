@@ -36,6 +36,20 @@
         </button>
       }
       <h1 class="page-title">{{ pageTitle() }}</h1>
+
+      <span class="spacer"></span>
+
+      @if (user(); as user) {
+        <div class="user">
+          @if (user.picture) {
+            <img class="avatar" [src]="user.picture" alt="" referrerpolicy="no-referrer" />
+          }
+          <span class="user-name">{{ user.name }}</span>
+          <button mat-icon-button type="button" aria-label="Sign out" (click)="logout()">
+            <mat-icon>logout</mat-icon>
+          </button>
+        </div>
+      }
     </mat-toolbar>
 
     <main class="content">

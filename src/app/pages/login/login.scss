@@ -1,0 +1,59 @@
+@use '@angular/material' as mat;
+
+.login-page {
+  min-height: 100%;
+  display: grid;
+  place-items: center; // centre the card both ways
+  padding: calc(var(--wd-space) * 2);
+  box-sizing: border-box;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  padding: calc(var(--wd-space) * 5) calc(var(--wd-space) * 4);
+  box-sizing: border-box;
+  border-radius: var(--wd-radius-card);
+  background: var(--wd-card-bg);
+  border: 1px solid var(--wd-card-edge);
+  text-align: center;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--wd-space);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.brand-icon {
+  color: var(--wd-accent);
+}
+
+h1 {
+  margin: calc(var(--wd-space) * 4) 0 var(--wd-space);
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.subtitle {
+  margin: 0 0 calc(var(--wd-space) * 4);
+  color: var(--wd-text-secondary);
+}
+
+.google-button {
+  width: 100%;
+  height: 48px;
+  font-weight: 600;
+
+  // Material buttons take their colours from tokens; a plain `background` rule would lose against them
+  @include mat.button-overrides(
+    (
+      filled-container-color: var(--wd-accent),
+      filled-label-text-color: var(--wd-text),
+      filled-container-shape: var(--wd-radius-control),
+    )
+  );
+}
