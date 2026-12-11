@@ -1,0 +1,38 @@
+:host {
+  // --tone is set per status below; everything else is derived from it
+  --tone: var(--wd-accent);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border-radius: var(--wd-radius-control);
+  background: color-mix(in srgb, var(--tone) 16%, transparent); // a light tint of the colour
+  color: var(--tone);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tone);
+}
+
+:host(.tone-accent) {
+  --tone: var(--wd-accent-text);
+}
+
+:host(.tone-success) {
+  --tone: var(--wd-success);
+}
+
+:host(.tone-warning) {
+  --tone: var(--wd-warning);
+}
+
+:host(.tone-todo) {
+  --tone: var(--wd-status-todo);
+}

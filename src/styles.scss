@@ -39,6 +39,8 @@ html {
   --wd-danger: #e31a1a;
   --wd-warning: #ffb547;
   --wd-danger-text: #ff8a8a; // lighter red for error text: #e31a1a is too dark to read on navy
+  --wd-accent-text: #4d9bff; // lighter blue for small text (e.g. the "Open" badge): #0075ff is too dark on navy
+  --wd-status-todo: #8a9bbd; // grey-blue for "To do"
 
   // Text
   --wd-text: #ffffff;
