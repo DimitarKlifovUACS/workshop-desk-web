@@ -9,3 +9,5 @@
 **11 Dec 2026** — Chose a dark dashboard design (inspired by Vision UI) and added design rules and a dashboard page to CLAUDE.md. Installed Angular Material, switched to dark mode and generated a custom palette; Claude connected the palette and added the design variables.
 
 **11 Dec 2026** — Claude built the app layout (sidebar, top bar, responsive drawer), routes with placeholder pages, the API service with error handling, and the Auth0 "Login with Google" setup. Login is blocked by an Auth0 setting (app not yet allowed to use the API).
+
+**11 Dec 2026** — Allowed the app to use the API in Auth0; Google login now works end to end. Claude built the vehicles list (search, paging) with add and delete, plus the reusable PageState, ConfirmDialog and VehicleForm components.
