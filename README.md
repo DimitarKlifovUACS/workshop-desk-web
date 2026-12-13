@@ -23,6 +23,27 @@ Frontend project for the **Internet Programming** course (UACS), built on my own
 
 Every data page has loading, empty and error states (with "Try again").
 
+## Screenshots
+
+**Dashboard**
+![Dashboard with stat tiles, revenue chart and open orders](docs/screenshots/dashboard.png)
+
+**Workshop board** — drag cards between columns
+![Workshop board with To do, In progress and Done columns](docs/screenshots/board.png)
+
+**Service order** — the completion rule explains what is still blocking the order
+![Service order with work items, parts and totals](docs/screenshots/order.png)
+
+**Vehicles**
+![Vehicle list with search and pagination](docs/screenshots/vehicles.png)
+
+**Revenue** — chart plus the same numbers as a table
+![Revenue by month chart with a table](docs/screenshots/revenue.png)
+
+| Login | Loading state (server waking up) | Phone |
+|---|---|---|
+| ![Login page with "Login with Google"](docs/screenshots/login.png) | ![Loading state saying "Waking up the server…"](docs/screenshots/loading.png) | ![Dashboard on a phone](docs/screenshots/mobile.png) |
+
 ## Tech stack and why
 
 | Area | Choice | Why |
