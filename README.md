@@ -86,6 +86,21 @@ Netlify builds the app from this repository on every push to `main` (settings in
 
 Keyboard-visible focus outline, labelled buttons and form fields, status always shown as text (not colour alone), screen-reader text for the chart plus a table of the same numbers, arrow buttons as the keyboard alternative to dragging, reduced motion respected, text contrast checked on the dark theme.
 
+## How the plan changed
+
+The project follows the accepted proposal (`Proposal.docx`) and `PLAN.md`, with these changes:
+
+| Planned | What happened | Why |
+|---|---|---|
+| Drag-and-drop board as a nice-to-have, no Google login | Board became a **must-have** (with optimistic update and rollback), and login became real **OIDC "Login with Google"** | The professor's feedback on the proposal |
+| `/vehicles` as the first page after login | A new **dashboard** (`/dashboard`) is the home page; vehicles are one click away | A dashboard gives an overview of the workshop at a glance, matching the chosen design |
+| Revenue as a bar chart | **Area chart** with a gradient (same numbers also as a table) | Fits the dark dashboard design; the table keeps it accessible |
+| Backend on H2 with an API key | **PostgreSQL** (Neon) and **Auth0 access tokens** checked by Spring Security | H2 loses its data on every restart; a shared API key in a public frontend is not secret |
+| Timeline: core pages by the checkpoint (14 Dec), board, chart, states and polish by the final (27 Dec) | All must-have features were built and deployed **before the checkpoint** | The backend was finished early (26 Nov), so the frontend could start sooner; the time until the final goes to testing on real devices, fixes, nice-to-haves and preparing to explain the code |
+| Way of working: I write all frontend code myself, Claude acts as a tutor | I set up the project and the theme myself; from 11 Dec, **Claude wrote most of the components, pages and tests** in small commits and explained each one, and I reviewed and tested them | To finish the must-haves in time and have the rest of the period for testing and understanding the code. `CLAUDE.md` is left as it was written, as a record of the original rules |
+
+Still open from the proposal's nice-to-haves: a printable order summary, roles (e.g. only a manager can delete and see revenue), and a light/dark theme toggle.
+
 ## Use of AI
 
 I used **Claude Code** (Anthropic's AI coding assistant) throughout this project. The instruction file it works from is [`CLAUDE.md`](CLAUDE.md), and [`DEVLOG.md`](DEVLOG.md) records day by day what I did and what the AI did.
