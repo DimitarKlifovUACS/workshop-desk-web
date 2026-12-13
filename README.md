@@ -128,7 +128,7 @@ I used **Claude Code** (Anthropic's AI coding assistant) throughout this project
 
 - **Proposal and plan:** Claude helped me write the proposal and `PLAN.md`; I decided the features, the design and the tech choices.
 - **Backend:** Claude made the backend changes this frontend needed (PostgreSQL, deployment, error format, new endpoints, Auth0), step by step with my approval.
-- **Frontend:** I set up Angular Material, the dark mode and the colour palette myself with Claude explaining each step. After that, at my request, Claude wrote most of the components, pages and tests in small commits, explaining each part; I reviewed them, tested every page in the browser with my own data, and reported bugs that were then fixed.
+- **Frontend:** I set up the project, Angular Material, the dark theme and the colour palette myself, with Claude explaining each step. To finish the must-haves in time, I then asked Claude to write most of the components, pages and tests in small commits, explaining each part. I reviewed them, tested every page in the browser (desktop, phone, iPad), and found bugs that we then fixed together (for example error messages appearing after adding an item, text getting selected while dragging, and the iPad login failing because of a wrong device clock).
 - **Design:** I chose the visual direction (inspired by a dark dashboard style); Claude turned my rules into the theme.
 
-All decisions about what the app does and how it looks are mine; I can explain every part of the code.
+- **My part:** every decision about what the app does and how it looks: the features, the design rules, the tech choices, and accepting or rejecting each change. I am working through the code so I can explain every part of it.
