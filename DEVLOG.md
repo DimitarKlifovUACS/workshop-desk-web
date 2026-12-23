@@ -21,3 +21,5 @@
 **11 Dec 2026** — Deployed the frontend on Netlify (https://workshop-desk-web.netlify.app), added the URL to Auth0 and the backend CORS on Render; login works with a second Google account too. Claude wrote the README.
 
 **11 Dec 2026** — Login on my iPad looped back to the login page with no error. Claude made the login page show why a sign-in failed; it said the iPad's clock was wrong (the token check is time-based).
+
+**23 Dec 2026** — Chose the printable order summary as the nice-to-have to add. Claude built it (/orders/:id/print, print or save as PDF). 108 tests.

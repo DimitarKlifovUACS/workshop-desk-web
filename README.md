@@ -18,6 +18,7 @@ Frontend project for the **Internet Programming** course (UACS), built on my own
 | **Vehicles** (`/vehicles`) | Searchable, paged list; add a vehicle (validated form, duplicate plates rejected) and delete with confirmation. |
 | **Vehicle** (`/vehicles/:id`) | Vehicle details and its service order history; open a new order. |
 | **Service order** (`/orders/:id`) | Work items and parts with totals. **Completion rule:** an order can only be completed when every work item is done; the page explains what is still blocking it, and a completed order is locked. |
+| **Order summary** (`/orders/:id/print`) | A clean white page for the customer (vehicle, owner, work, parts, total) to print or save as PDF. |
 | **Workshop board** (`/board`) | All work of open orders in three columns (To do, In progress, Done). Drag cards between columns, or use their arrow buttons (keyboard alternative). Moves are **optimistic**: the card moves at once and rolls back with an explanation if the server refuses. |
 | **Revenue** (`/reports/revenue`) | Revenue of the last 12 months as an area chart, with the same numbers as a table. |
 
@@ -61,7 +62,7 @@ Every data page has loading, empty and error states (with "Try again").
 Each feature has a small store: an injectable service that keeps its state in Angular **signals** and exposes methods. Components only read signals and call methods.
 
 - **Shared stores** (`providedIn: 'root'`) for state that should survive navigation: `VehiclesStore` keeps the search and page when you come back to the list; `RevenueStore`.
-- **Per-page stores** (in the page's `providers`) for state that belongs to one visit: `VehicleDetailStore`, `OrderDetailStore`, `BoardStore`, `DashboardStore`. Each visit starts fresh, so data of a previous vehicle or order never flashes up.
+- **Per-page stores** (in the page's `providers`) for state that belongs to one visit: `VehicleDetailStore`, `OrderDetailStore`, `OrderSummaryStore`, `BoardStore`, `DashboardStore`. Each visit starts fresh, so data of a previous vehicle or order never flashes up.
 - Business rules live in the stores as `computed` signals (e.g. `OrderDetailStore.canComplete`, `isLocked`), so they are tested once and the pages only display them.
 
 ### Reusable components (`src/app/shared`, `src/app/features`)
@@ -120,7 +121,7 @@ The project follows the accepted proposal (`Proposal.docx`) and `PLAN.md`, with 
 | Timeline: core pages by the checkpoint (14 Dec), board, chart, states and polish by the final (27 Dec) | All must-have features were built and deployed **before the checkpoint** | The backend was finished early (26 Nov), so the frontend could start sooner; the time until the final goes to testing on real devices, fixes, nice-to-haves and preparing to explain the code |
 | Way of working: I write all frontend code myself, Claude acts as a tutor | I set up the project and the theme myself; from 11 Dec, **Claude wrote most of the components, pages and tests** in small commits and explained each one, and I reviewed and tested them | To finish the must-haves in time and have the rest of the period for testing and understanding the code. `CLAUDE.md` is left as it was written, as a record of the original rules |
 
-Still open from the proposal's nice-to-haves: a printable order summary, roles (e.g. only a manager can delete and see revenue), and a light/dark theme toggle.
+From the proposal's nice-to-haves, the **printable order summary** is done. Still open: roles (e.g. only a manager can delete and see revenue) and a light/dark theme toggle.
 
 ## Use of AI
 
