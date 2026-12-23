@@ -42,6 +42,10 @@
             {{ completing() ? 'Completing…' : 'Complete order' }}
           </button>
         }
+        <a mat-stroked-button class="print-order" [routerLink]="['/orders', order.id, 'print']">
+          <mat-icon aria-hidden="true">print</mat-icon>
+          Print summary
+        </a>
         <button mat-stroked-button type="button" class="delete-order" (click)="deleteOrder()">
           <mat-icon aria-hidden="true">delete</mat-icon>
           Delete order

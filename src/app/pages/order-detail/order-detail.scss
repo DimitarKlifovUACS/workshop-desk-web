@@ -98,6 +98,15 @@
   );
 }
 
+.print-order {
+  @include mat.button-overrides(
+    (
+      outlined-label-text-color: var(--wd-text),
+      outlined-container-shape: var(--wd-radius-control),
+    )
+  );
+}
+
 .delete-order {
   @include mat.button-overrides(
     (

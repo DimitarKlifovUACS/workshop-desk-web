@@ -15,6 +15,14 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/login/login').then((m) => m.Login),
   },
   {
+    // Outside the shell: a clean page for the printer, without the menu and top bar.
+    // Must come before '' because the shell's '**' would match it first.
+    path: 'orders/:id/print',
+    title: 'Order summary',
+    canActivate: [authGuard],
+    loadComponent: () => import('./pages/order-summary/order-summary').then((m) => m.OrderSummary),
+  },
+  {
     path: '',
     component: Shell,
     canActivate: [authGuard],

@@ -109,6 +109,14 @@ describe('OrderDetail page', () => {
     expect(element.querySelector('button[aria-label="Delete Brake pads"]')).toBeNull();
   });
 
+  it('links to the printable summary, also when the order is locked', async () => {
+    for (const status of ['OPEN', 'COMPLETED'] as const) {
+      TestBed.resetTestingModule();
+      const { element } = await render(fakeStore(status, []));
+      expect(element.querySelector('.print-order')?.getAttribute('href')).toBe('/orders/4/print');
+    }
+  });
+
   it('shows the parts with their line totals', async () => {
     const { element } = await render(fakeStore('OPEN', []));
     const row = element.querySelector('table.parts tbody tr');

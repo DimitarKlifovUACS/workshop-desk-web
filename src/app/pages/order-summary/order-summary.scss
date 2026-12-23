@@ -1,0 +1,161 @@
+@use '@angular/material' as mat;
+
+.page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: calc(var(--wd-space) * 3) calc(var(--wd-space) * 2);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--wd-space);
+  margin-bottom: calc(var(--wd-space) * 3);
+
+  @include mat.button-overrides(
+    (
+      outlined-label-text-color: var(--wd-text),
+      outlined-container-shape: var(--wd-radius-control),
+      filled-container-color: var(--wd-accent),
+      filled-label-text-color: var(--wd-text),
+      filled-container-shape: var(--wd-radius-control),
+    )
+  );
+}
+
+// ---- The sheet of paper: dark text on white, on screen and in print ----
+
+.paper {
+  padding: calc(var(--wd-space) * 5);
+  border-radius: var(--wd-radius-control);
+  background: var(--wd-paper);
+  color: var(--wd-paper-text);
+
+  p {
+    margin: 0;
+  }
+
+  h1 {
+    margin: 0 0 calc(var(--wd-space) / 2);
+    font-size: 1.5rem;
+    line-height: 1.2;
+  }
+
+  h2 {
+    margin: calc(var(--wd-space) * 4) 0 var(--wd-space);
+    font-size: 1rem;
+  }
+}
+
+.paper-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: calc(var(--wd-space) * 2);
+  padding-bottom: calc(var(--wd-space) * 3);
+  border-bottom: 2px solid var(--wd-paper-text);
+}
+
+.brand {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.paper .not-final {
+  margin-top: calc(var(--wd-space) * 2);
+  padding: calc(var(--wd-space) * 1.5) calc(var(--wd-space) * 2);
+  border: 1px solid var(--wd-paper-text);
+  font-weight: 600;
+}
+
+.details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--wd-space) * 2) calc(var(--wd-space) * 5);
+  margin: calc(var(--wd-space) * 3) 0 0;
+
+  dt {
+    color: var(--wd-paper-text-secondary);
+    font-size: 0.75rem;
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 600;
+  }
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: var(--wd-space) var(--wd-space) var(--wd-space) 0;
+  border-bottom: 1px solid var(--wd-paper-line);
+  text-align: left;
+  overflow-wrap: anywhere; // a very long name must not push the prices off the page
+}
+
+th {
+  color: var(--wd-paper-text-secondary);
+  font-size: 0.75rem;
+  overflow-wrap: normal;
+}
+
+.number {
+  padding-right: 0;
+  padding-left: var(--wd-space);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.total {
+  display: flex;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: calc(var(--wd-space) * 3);
+  margin-top: calc(var(--wd-space) * 3);
+  font-weight: 700;
+}
+
+.paper .note {
+  color: var(--wd-paper-text-secondary);
+  font-size: 0.75rem;
+  text-align: right;
+}
+
+@media (max-width: 599px) {
+  .paper {
+    padding: calc(var(--wd-space) * 2);
+  }
+}
+
+@media print {
+  .toolbar {
+    display: none;
+  }
+
+  .page {
+    max-width: none;
+    padding: 0;
+  }
+
+  .paper {
+    padding: 0 2px; // the printer area cuts off the last pixel otherwise
+    border-radius: 0;
+  }
+
+  // Do not cut a row, or the total, in half between two pages
+  tr,
+  .total {
+    break-inside: avoid;
+  }
+
+  h2 {
+    break-after: avoid;
+  }
+}

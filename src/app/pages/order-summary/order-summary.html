@@ -1,0 +1,116 @@
+<main class="page">
+  <div class="toolbar">
+    <a mat-stroked-button [routerLink]="['/orders', id()]">
+      <mat-icon aria-hidden="true">arrow_back</mat-icon>
+      Back to order
+    </a>
+    @if (store.summary()) {
+      <button mat-flat-button type="button" class="print-button" (click)="print()">
+        <mat-icon aria-hidden="true">print</mat-icon>
+        Print or save as PDF
+      </button>
+    }
+  </div>
+
+  <app-page-state [loading]="store.loading()" [error]="store.error()" (retry)="store.reload()">
+    @if (store.summary(); as summary) {
+      <article class="paper" aria-labelledby="summary-title">
+        <header class="paper-header">
+          <p class="brand">Workshop Desk</p>
+          <div>
+            <h1 id="summary-title">Order summary #{{ summary.order.id }}</h1>
+            <p>Opened {{ summary.order.createdAt | date: 'mediumDate' }}</p>
+            @if (summary.order.completedAt) {
+              <p>Completed {{ summary.order.completedAt | date: 'mediumDate' }}</p>
+            }
+          </div>
+        </header>
+
+        @if (summary.order.status === 'OPEN') {
+          <p class="not-final">
+            This order is still open. The work and the total can still change.
+          </p>
+        }
+
+        <dl class="details">
+          @if (summary.vehicle; as vehicle) {
+            <div>
+              <dt>Customer</dt>
+              <dd>{{ vehicle.ownerName }}</dd>
+            </div>
+            <div>
+              <dt>Vehicle</dt>
+              <dd>{{ vehicle.make }} {{ vehicle.model }} ({{ vehicle.year }})</dd>
+            </div>
+          }
+          <div>
+            <dt>License plate</dt>
+            <dd>{{ summary.order.licensePlate }}</dd>
+          </div>
+        </dl>
+
+        <section aria-labelledby="summary-work">
+          <h2 id="summary-work">Work</h2>
+          @if (summary.workItems.length === 0) {
+            <p>No work recorded.</p>
+          } @else {
+            <table class="work">
+              <thead>
+                <tr>
+                  <th scope="col">Description</th>
+                  <th scope="col">Mechanic</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (item of summary.workItems; track item.id) {
+                  <tr>
+                    <td>{{ item.description }}</td>
+                    <td>{{ item.mechanicName }}</td>
+                    <td>{{ statusText[item.status] }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          }
+        </section>
+
+        <section aria-labelledby="summary-parts">
+          <h2 id="summary-parts">Parts</h2>
+          @if (summary.parts.length === 0) {
+            <p>No parts used.</p>
+          } @else {
+            <table class="parts">
+              <thead>
+                <tr>
+                  <th scope="col">Part</th>
+                  <th scope="col" class="number">Qty</th>
+                  <th scope="col" class="number">Unit price</th>
+                  <th scope="col" class="number">Total</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (part of summary.parts; track part.id) {
+                  <tr>
+                    <td>{{ part.name }}</td>
+                    <td class="number">{{ part.quantity }}</td>
+                    <td class="number"><app-money-total [amount]="part.unitPrice" /></td>
+                    <td class="number">
+                      <app-money-total [amount]="part.quantity * part.unitPrice" />
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          }
+        </section>
+
+        <div class="total">
+          <span>Parts total</span>
+          <app-money-total size="large" [amount]="store.partsTotal()" />
+        </div>
+        <p class="note">Labour is not included in this total.</p>
+      </article>
+    }
+  </app-page-state>
+</main>
