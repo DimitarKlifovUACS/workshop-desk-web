@@ -29,3 +29,5 @@
 **23 Dec 2026** — I asked for a light/dark theme toggle. Added in the top bar; it switches the colour variables, updates the chart and is remembered. Contrast checked with axe in both themes. 114 tests.
 
 **23 Dec 2026** — Darker blue and green buttons in the dark theme (white text was too faint) and a cut-off label in the "Add vehicle" window fixed.
+
+**23 Dec 2026** — My professor found a bug at the demo: moving a card twice quickly with both saves failing left it in the middle column. The board now rolls back to the last status the server confirmed and saves moves of a card one after the other. 118 tests.

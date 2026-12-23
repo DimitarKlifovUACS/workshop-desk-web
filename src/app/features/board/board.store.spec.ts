@@ -83,19 +83,79 @@ describe('BoardStore', () => {
     expect(store.saving().size).toBe(0);
   });
 
-  it('a late failure of an older move does not undo a newer move', () => {
+  describe('two quick moves of the same card', () => {
+    const failed = () => new HttpErrorResponse({ status: 0 });
+    let first: Subject<WorkItem>;
+    let second: Subject<WorkItem>;
+    let store: BoardStore;
+    let failures: ApiError[];
+
+    beforeEach(() => {
+      store = setup([item(1, 'TODO')]);
+      first = new Subject<WorkItem>();
+      second = new Subject<WorkItem>();
+      changeWorkItemStatus.mockReturnValueOnce(first).mockReturnValueOnce(second);
+      failures = [];
+      store.onMoveFailed = (error) => failures.push(error);
+
+      store.move(1, 'IN_PROGRESS');
+      store.move(1, 'DONE'); // before the first move is answered
+    });
+
+    it('both fail: the card goes back to its original column, with one message', () => {
+      first.error(failed());
+      second.error(failed());
+
+      expect(store.todo().map((i) => i.id)).toEqual([1]); // not IN_PROGRESS: that was never saved
+      expect(store.inProgress()).toEqual([]);
+      expect(failures.length).toBe(1);
+      expect(store.saving().size).toBe(0);
+    });
+
+    it('only the second fails: the card goes back to the column that was saved', () => {
+      first.next(item(1, 'IN_PROGRESS'));
+      second.error(failed());
+
+      expect(store.inProgress().map((i) => i.id)).toEqual([1]);
+      expect(failures.length).toBe(1);
+    });
+
+    it('only the first fails: the card stays where the second move put it, without a message', () => {
+      first.error(failed());
+      expect(store.done().map((i) => i.id)).toEqual([1]); // no jump while the second move is saved
+      second.next(item(1, 'DONE'));
+
+      expect(store.done().map((i) => i.id)).toEqual([1]);
+      expect(failures).toEqual([]);
+      expect(store.saving().size).toBe(0);
+    });
+
+    it('saves them one after the other, so they cannot reach the server in the wrong order', () => {
+      expect(changeWorkItemStatus.mock.calls).toEqual([[1, 'IN_PROGRESS']]);
+
+      first.next(item(1, 'IN_PROGRESS'));
+      expect(changeWorkItemStatus.mock.calls).toEqual([
+        [1, 'IN_PROGRESS'],
+        [1, 'DONE'],
+      ]);
+    });
+  });
+
+  it('moved away and back while the first save fails: nothing left to save or report', () => {
     const store = setup([item(1, 'TODO')]);
-    const first = new Subject<WorkItem>();
-    const second = new Subject<WorkItem>();
-    changeWorkItemStatus.mockReturnValueOnce(first).mockReturnValueOnce(second);
+    const answer = new Subject<WorkItem>();
+    changeWorkItemStatus.mockReturnValueOnce(answer);
+    const onMoveFailed = vi.fn();
+    store.onMoveFailed = onMoveFailed;
 
-    store.move(1, 'IN_PROGRESS'); // move 1
-    store.move(1, 'DONE'); // move 2, before move 1 answered
+    store.move(1, 'IN_PROGRESS');
+    store.move(1, 'TODO');
+    answer.error(new HttpErrorResponse({ status: 0 }));
 
-    second.next(item(1, 'DONE')); // move 2 succeeds
-    first.error(new HttpErrorResponse({ status: 0 })); // move 1 fails afterwards
-
-    expect(store.done().map((i) => i.id)).toEqual([1]); // still DONE, not rolled back to TODO
+    expect(store.todo().map((i) => i.id)).toEqual([1]);
+    expect(changeWorkItemStatus).toHaveBeenCalledTimes(1);
+    expect(onMoveFailed).not.toHaveBeenCalled();
+    expect(store.saving().size).toBe(0);
   });
 
   it('ignores a drop into the same column', () => {

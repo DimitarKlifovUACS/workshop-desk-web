@@ -4,15 +4,25 @@ import { ApiError, toApiError } from '../../core/api/api-error';
 import { WorkshopApi } from '../../core/api/workshop-api';
 import { WorkItem, WorkItemStatus } from '../../core/models';
 
+/** A card whose move is being saved. */
+interface PendingMove {
+  /** The card as the server last confirmed it: the place to roll back to. */
+  confirmed: WorkItem;
+  /** Where the user put the card last. */
+  wanted: WorkItemStatus;
+}
+
 /**
  * State of the workshop board: every work item of every OPEN order, grouped by status.
  *
  * Moving a card is OPTIMISTIC: the card moves at once, the API is called in the background,
  * and if the API refuses (409 because the order was completed elsewhere, network error, ...)
- * the card is ROLLED BACK to where it was and the error is reported through `onMoveFailed`.
+ * the card is ROLLED BACK to the last status the server confirmed, and the error is reported
+ * through `onMoveFailed`.
  *
- * Every move of a card gets a version number. When an answer arrives, it only counts if no newer
- * move of the same card happened meanwhile; so a late failure of an old move never undoes a newer one.
+ * A card can be moved again while its previous move is still being saved. Moves of one card are saved
+ * one after the other, so they reach the server in the right order. The rollback never uses the column
+ * the card happened to be in on screen: that one may never have been saved.
  */
 @Injectable()
 export class BoardStore {
@@ -32,7 +42,7 @@ export class BoardStore {
   /** Set by the page: called with the error and the card when a move had to be rolled back. */
   onMoveFailed: (error: ApiError, item: WorkItem) => void = () => {};
 
-  private readonly versions = new Map<number, number>();
+  private readonly pending = new Map<number, PendingMove>();
   private request?: Subscription;
 
   constructor() {
@@ -60,35 +70,49 @@ export class BoardStore {
     if (!item || item.status === to) {
       return;
     }
-    const from = item.status;
-    const version = (this.versions.get(id) ?? 0) + 1;
-    this.versions.set(id, version);
+    this.setStatus(id, to); // optimistic: show the new status right away
 
-    // 1. Optimistic: show the new status right away
-    this.setStatus(id, to);
+    const pending = this.pending.get(id);
+    if (pending) {
+      pending.wanted = to; // still saving the previous move; this one is saved right after it
+      return;
+    }
+    this.pending.set(id, { confirmed: item, wanted: to });
     this.setSaving(id, true);
+    this.save(id);
+  }
 
-    // 2. Save in the background
-    this.api.changeWorkItemStatus(id, to).subscribe({
+  /** Sends the wanted status of a card to the API and handles the answer. */
+  private save(id: number): void {
+    const move = this.pending.get(id);
+    if (!move) {
+      return;
+    }
+    const sent = move.wanted;
+    this.api.changeWorkItemStatus(id, sent).subscribe({
       next: (saved) => {
-        if (this.versions.get(id) !== version) {
-          return; // a newer move of this card is on its way; its answer decides
-        }
-        this.items.update((items) =>
-          items.map((candidate) => (candidate.id === id ? saved : candidate)),
-        );
-        this.setSaving(id, false);
+        move.confirmed = saved;
+        this.settle(id, move, sent);
       },
-      error: (error: unknown) => {
-        if (this.versions.get(id) !== version) {
-          return; // a newer move already replaced this one: do not roll it back
-        }
-        // 3. Rollback: put the card back where it was and tell the page why
-        this.setStatus(id, from);
-        this.setSaving(id, false);
-        this.onMoveFailed(toApiError(error), { ...item, status: from });
-      },
+      error: (error: unknown) => this.settle(id, move, sent, error),
     });
+  }
+
+  /** After an answer: save a newer move if there is one, otherwise show what the server confirmed. */
+  private settle(id: number, move: PendingMove, sent: WorkItemStatus, error?: unknown): void {
+    const movedAgain = move.wanted !== sent;
+    if (movedAgain && move.wanted !== move.confirmed.status) {
+      this.save(id);
+      return;
+    }
+
+    // Finished. After a failure this is the rollback, because `confirmed` did not change.
+    this.pending.delete(id);
+    this.setSaving(id, false);
+    this.items.update((items) => items.map((item) => (item.id === id ? move.confirmed : item)));
+    if (error !== undefined && !movedAgain) {
+      this.onMoveFailed(toApiError(error), move.confirmed);
+    }
   }
 
   private byStatus(status: WorkItemStatus): WorkItem[] {
