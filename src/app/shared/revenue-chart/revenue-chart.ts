@@ -1,6 +1,7 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 import { ChartConfiguration, ScriptableContext } from 'chart.js';
 import { BaseChartDirective, provideCharts, withDefaultRegisterables } from 'ng2-charts';
+import { ThemeStore } from '../../core/theme/theme.store';
 import { MonthPoint } from '../../features/revenue/revenue-months';
 import { APP_CURRENCY, MoneyTotal } from '../money-total/money-total';
 
@@ -34,6 +35,8 @@ export class RevenueChart {
   readonly months = input.required<MonthPoint[]>();
   readonly height = input(300);
 
+  private readonly theme = inject(ThemeStore).theme;
+
   /** Short description for screen readers, e.g. "Revenue from Jan 2026 to Dec 2026. Highest: Sep 2026, €150.00." */
   protected readonly summary = computed(() => {
     const months = this.months();
@@ -45,6 +48,7 @@ export class RevenueChart {
   });
 
   protected readonly data = computed<ChartConfiguration<'line'>['data']>(() => {
+    this.theme(); // a canvas does not follow CSS variables: read the colours again when the theme changes
     const accent = token('--wd-accent');
     return {
       labels: this.months().map((month) => month.label.split(' ')[0]), // "Dec"
@@ -77,6 +81,7 @@ export class RevenueChart {
   });
 
   protected readonly options = computed<ChartConfiguration<'line'>['options']>(() => {
+    this.theme(); // same as above
     const text = token('--wd-text-secondary');
     const grid = token('--wd-card-edge');
     return {

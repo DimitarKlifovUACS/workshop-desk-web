@@ -92,7 +92,7 @@
   @include mat.button-overrides(
     (
       filled-container-color: var(--wd-success),
-      filled-label-text-color: var(--wd-text),
+      filled-label-text-color: var(--wd-on-accent),
       filled-container-shape: var(--wd-radius-control),
     )
   );

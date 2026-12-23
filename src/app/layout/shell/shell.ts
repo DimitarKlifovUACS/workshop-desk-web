@@ -9,6 +9,7 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { OidcSecurityService } from 'angular-auth-oidc-client';
 import { filter, map } from 'rxjs';
+import { ThemeStore } from '../../core/theme/theme.store';
 
 interface NavItem {
   label: string;
@@ -39,6 +40,7 @@ interface NavItem {
 export class Shell {
   private readonly router = inject(Router);
   private readonly oidc = inject(OidcSecurityService);
+  protected readonly themeStore = inject(ThemeStore);
 
   /** The signed-in user's name and Google picture (from the ID token / user info). */
   protected readonly user = toSignal(

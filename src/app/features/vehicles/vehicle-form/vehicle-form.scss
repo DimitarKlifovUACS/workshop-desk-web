@@ -27,7 +27,7 @@
   margin: 0 0 calc(var(--wd-space) * 2);
   padding: var(--wd-space) calc(var(--wd-space) * 2);
   border-radius: var(--wd-radius-control);
-  background: rgba(227, 26, 26, 0.12); // danger colour, light
+  background: color-mix(in srgb, var(--wd-danger) 12%, transparent);
   color: var(--wd-danger-text);
 }
 

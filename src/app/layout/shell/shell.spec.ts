@@ -76,4 +76,21 @@ describe('Shell', () => {
     (element.querySelector('button[aria-label="Sign out"]') as HTMLButtonElement).click();
     expect(logoff).toHaveBeenCalled();
   });
+
+  it('switches between the dark and light theme with the button', async () => {
+    const fixture = TestBed.createComponent(Shell);
+    await fixture.whenStable();
+    const element = fixture.nativeElement as HTMLElement;
+    const button = (label: string) =>
+      element.querySelector<HTMLButtonElement>(`button[aria-label="${label}"]`);
+
+    button('Switch to light theme')?.click();
+    await fixture.whenStable();
+    expect(document.documentElement.dataset['theme']).toBe('light');
+
+    button('Switch to dark theme')?.click(); // the label now offers the way back
+    await fixture.whenStable();
+    expect(document.documentElement.dataset['theme']).toBeUndefined();
+    localStorage.removeItem('wd-theme');
+  });
 });

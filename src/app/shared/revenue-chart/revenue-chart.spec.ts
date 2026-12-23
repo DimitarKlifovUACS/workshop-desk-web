@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { provideCharts, withDefaultRegisterables } from 'ng2-charts';
+import { ThemeStore } from '../../core/theme/theme.store';
 import { lastMonths } from '../../features/revenue/revenue-months';
 import { RevenueChart } from './revenue-chart';
 
@@ -15,13 +16,17 @@ describe('RevenueChart', () => {
     4,
   );
 
-  async function render() {
+  async function renderFixture() {
     vi.spyOn(console, 'error').mockImplementation(() => {}); // "can't acquire context" from the canvas in jsdom
     TestBed.configureTestingModule({ providers: [provideCharts(withDefaultRegisterables())] });
     const fixture = TestBed.createComponent(RevenueChart);
     fixture.componentRef.setInput('months', months);
     await fixture.whenStable();
-    return fixture.nativeElement as HTMLElement;
+    return fixture;
+  }
+
+  async function render() {
+    return (await renderFixture()).nativeElement as HTMLElement;
   }
 
   afterEach(() => vi.restoreAllMocks());
@@ -43,5 +48,21 @@ describe('RevenueChart', () => {
       ['Nov 2026', '€60.00'],
       ['Dec 2026', '€0.00'],
     ]);
+  });
+
+  it('reads the colours again when the theme changes', async () => {
+    const root = document.documentElement;
+    root.style.setProperty('--wd-accent', '#111111');
+    const component = (await renderFixture()).componentInstance;
+    const lineColour = () => component['data']().datasets[0].borderColor;
+    expect(lineColour()).toBe('#111111');
+
+    root.style.setProperty('--wd-accent', '#222222');
+    TestBed.inject(ThemeStore).toggle();
+    expect(lineColour()).toBe('#222222');
+
+    TestBed.inject(ThemeStore).toggle();
+    root.style.removeProperty('--wd-accent');
+    localStorage.removeItem('wd-theme');
   });
 });

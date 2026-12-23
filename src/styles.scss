@@ -24,9 +24,12 @@ html {
 // Material's colours come from mat.theme() above; these are the extras Material does not know about.
 // Use them everywhere as var(--wd-...) instead of writing hex codes in components.
 :root {
+  color-scheme: dark; // Material's own colours and the browser's scrollbars follow this
+
   // Page background: dark navy gradient
   --wd-bg-start: #060b26;
   --wd-bg-end: #0b1437;
+  --wd-surface: #0b1437; // solid background of things on top of the page: drawer, dialogs, messages
   --wd-bg-gradient: linear-gradient(160deg, var(--wd-bg-start) 0%, var(--wd-bg-end) 100%);
 
   // "Glass" cards: semi-transparent navy, with a barely visible edge instead of a harsh border
@@ -45,6 +48,7 @@ html {
   // Text
   --wd-text: #ffffff;
   --wd-text-secondary: #a0aec0;
+  --wd-on-accent: #ffffff; // text and icons on a filled blue, green or red shape, in both themes
 
   // Printable order summary: dark text on white paper
   --wd-paper: #ffffff;
@@ -58,12 +62,30 @@ html {
   --wd-space: 8px; // spacing is always a multiple of this: calc(var(--wd-space) * 2) = 16px
 }
 
-body {
-  // Default the application to a light color theme. This can be changed to
-  // `dark` to enable the dark color theme, or to `light dark` to defer to the
-  // user's system settings.
-  color-scheme: dark;
+// Light theme: the same variables with other values (data-theme is set by ThemeStore and index.html).
+// The coloured text is darker than in the dark theme, to stay readable (4.5:1) on white.
+:root[data-theme='light'] {
+  color-scheme: light;
 
+  --wd-bg-start: #f4f7fe;
+  --wd-bg-end: #e6ecfa;
+  --wd-surface: #ffffff;
+  --wd-card-bg: rgba(255, 255, 255, 0.9);
+  --wd-card-edge: rgba(11, 20, 55, 0.12);
+
+  --wd-accent: #0062d6;
+  --wd-success: #036644;
+  --wd-danger: #c81414;
+  --wd-warning: #855000;
+  --wd-danger-text: #b01212;
+  --wd-accent-text: #0058c2;
+  --wd-status-todo: #4c5a78;
+
+  --wd-text: #0b1437;
+  --wd-text-secondary: #4a5878;
+}
+
+body {
   // Set a default background, font and text colors for the application using
   // Angular Material's system-level CSS variables. Learn more about these
   // variables at https://material.angular.dev/guide/system-variables
@@ -80,7 +102,7 @@ body {
 html {
   @include mat.dialog-overrides(
     (
-      container-color: var(--wd-bg-end),
+      container-color: var(--wd-surface),
       container-shape: var(--wd-radius-card),
       subhead-color: var(--wd-text),
       supporting-text-color: var(--wd-text-secondary),
@@ -88,9 +110,9 @@ html {
   );
   @include mat.snack-bar-overrides(
     (
-      container-color: var(--wd-bg-end),
+      container-color: var(--wd-surface),
       supporting-text-color: var(--wd-text),
-      button-color: var(--wd-accent),
+      button-color: var(--wd-accent-text),
     )
   );
 }
@@ -118,8 +140,11 @@ html {
     margin: 16mm;
   }
 
-  body {
+  :root {
     color-scheme: light;
+  }
+
+  body {
     background: none;
   }
 }

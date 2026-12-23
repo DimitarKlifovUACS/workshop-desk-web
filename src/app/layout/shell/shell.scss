@@ -33,7 +33,7 @@
 .sidebar-drawer {
   @include mat.sidenav-overrides(
     (
-      container-background-color: var(--wd-bg-end),
+      container-background-color: var(--wd-surface),
     )
   );
 }
@@ -57,7 +57,7 @@
 mat-nav-list {
   @include mat.list-overrides(
     (
-      active-indicator-color: rgba(0, 117, 255, 0.16),
+      active-indicator-color: color-mix(in srgb, var(--wd-accent) 16%, transparent),
       active-indicator-shape: var(--wd-radius-control),
       list-item-label-text-color: var(--wd-text-secondary),
       list-item-hover-label-text-color: var(--wd-text),
@@ -78,7 +78,7 @@ mat-nav-list {
 .mdc-list-item--activated {
   .nav-icon {
     background: var(--wd-accent);
-    color: var(--wd-text);
+    color: var(--wd-on-accent);
   }
 }
 

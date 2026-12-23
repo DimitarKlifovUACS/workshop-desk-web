@@ -69,7 +69,7 @@
   @include mat.button-overrides(
     (
       filled-container-color: var(--wd-accent),
-      filled-label-text-color: var(--wd-text),
+      filled-label-text-color: var(--wd-on-accent),
       filled-container-shape: var(--wd-radius-control),
     )
   );
@@ -106,7 +106,7 @@ th {
 }
 
 .plate {
-  color: var(--wd-accent);
+  color: var(--wd-accent-text);
   font-weight: 600;
   text-decoration: none;
 
@@ -119,7 +119,7 @@ th {
   margin-left: var(--wd-space);
   padding: 2px var(--wd-space);
   border-radius: var(--wd-radius-control);
-  background: rgba(255, 181, 71, 0.15); // warning colour, light
+  background: color-mix(in srgb, var(--wd-warning) 15%, transparent);
   color: var(--wd-warning);
   font-size: 0.75rem;
   font-weight: 600;

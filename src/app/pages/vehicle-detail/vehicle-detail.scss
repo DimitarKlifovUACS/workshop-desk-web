@@ -42,6 +42,7 @@
   height: 48px;
   border-radius: var(--wd-radius-control);
   background: var(--wd-accent);
+  color: var(--wd-on-accent);
   margin-bottom: calc(var(--wd-space) * 2);
 }
 
@@ -103,7 +104,7 @@
   @include mat.button-overrides(
     (
       filled-container-color: var(--wd-accent),
-      filled-label-text-color: var(--wd-text),
+      filled-label-text-color: var(--wd-on-accent),
       filled-container-shape: var(--wd-radius-control),
     )
   );
