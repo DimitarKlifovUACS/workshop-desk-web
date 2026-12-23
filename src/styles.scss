@@ -43,6 +43,8 @@ html {
   --wd-warning: #ffb547;
   --wd-danger-text: #ff8a8a; // lighter red for error text: #e31a1a is too dark to read on navy
   --wd-accent-text: #4d9bff; // lighter blue for small text (e.g. the "Open" badge): #0075ff is too dark on navy
+  --wd-accent-button: #0069e5; // behind white button text: --wd-accent and --wd-success are too light for it
+  --wd-success-button: #047a50;
   --wd-status-todo: #8a9bbd; // grey-blue for "To do"
 
   // Text
@@ -79,6 +81,8 @@ html {
   --wd-warning: #855000;
   --wd-danger-text: #b01212;
   --wd-accent-text: #0058c2;
+  --wd-accent-button: var(--wd-accent); // already dark enough here
+  --wd-success-button: var(--wd-success);
   --wd-status-todo: #4c5a78;
 
   --wd-text: #0b1437;

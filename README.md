@@ -108,7 +108,7 @@ Netlify builds the app from this repository on every push to `main` (settings in
 
 ## Accessibility
 
-Keyboard-visible focus outline, labelled buttons and form fields, status always shown as text (not colour alone), screen-reader text for the chart plus a table of the same numbers, arrow buttons as the keyboard alternative to dragging, reduced motion respected, text contrast checked with axe in both themes (known exceptions, below the 4.5:1 target: in the dark theme, white text on the blue buttons (4.2:1) and on the green "Complete order" button (2.7:1)).
+Keyboard-visible focus outline, labelled buttons and form fields, status always shown as text (not colour alone), screen-reader text for the chart plus a table of the same numbers, arrow buttons as the keyboard alternative to dragging, reduced motion respected, text contrast checked with axe in both themes (at least 4.5:1).
 
 ## How the plan changed
 

@@ -103,7 +103,7 @@
 .primary-button {
   @include mat.button-overrides(
     (
-      filled-container-color: var(--wd-accent),
+      filled-container-color: var(--wd-accent-button),
       filled-label-text-color: var(--wd-on-accent),
       filled-container-shape: var(--wd-radius-control),
     )

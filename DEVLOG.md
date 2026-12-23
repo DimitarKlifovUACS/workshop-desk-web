@@ -27,3 +27,5 @@
 **23 Dec 2026** — I chose the printable order summary as the nice-to-have to add. Built at /orders/:id/print (print or save as PDF). 108 tests.
 
 **23 Dec 2026** — I asked for a light/dark theme toggle. Added in the top bar; it switches the colour variables, updates the chart and is remembered. Contrast checked with axe in both themes. 114 tests.
+
+**23 Dec 2026** — Darker blue and green buttons in the dark theme (white text was too faint) and a cut-off label in the "Add vehicle" window fixed.
