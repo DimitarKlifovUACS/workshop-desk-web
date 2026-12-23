@@ -22,6 +22,8 @@ Frontend project for the **Internet Programming** course (UACS), built on my own
 | **Workshop board** (`/board`) | All work of open orders in three columns (To do, In progress, Done). Drag cards between columns, or use their arrow buttons (keyboard alternative). Moves are **optimistic**: the card moves at once and rolls back with an explanation if the server refuses. |
 | **Revenue** (`/reports/revenue`) | Revenue of the last 12 months as an area chart, with the same numbers as a table. |
 
+The button in the top bar switches between the dark (default) and light theme; the choice is remembered in the browser.
+
 Every data page has loading, empty and error states (with "Try again").
 
 ## Screenshots
@@ -50,7 +52,7 @@ Every data page has loading, empty and error states (with "Try again").
 | Area | Choice | Why |
 |---|---|---|
 | Framework | **Angular 22**, standalone components, signals, zoneless, TypeScript strict mode | Course recommendation; built-in router, forms, HTTP and testing |
-| UI | **Angular Material + CDK**, custom dark theme | Accessible components; CDK drag-and-drop for the board |
+| UI | **Angular Material + CDK**, custom dark and light theme | Accessible components; CDK drag-and-drop for the board |
 | State | **Signal-based store services** | One source of truth per feature without the boilerplate of NgRx (see below) |
 | Login | **Auth0** via `angular-auth-oidc-client` (Authorization Code + PKCE, refresh tokens) | Standard OpenID Connect; no secret in the browser |
 | Charts | **Chart.js** via `ng2-charts` | Simple, widely used, responsive |
@@ -61,7 +63,7 @@ Every data page has loading, empty and error states (with "Try again").
 
 Each feature has a small store: an injectable service that keeps its state in Angular **signals** and exposes methods. Components only read signals and call methods.
 
-- **Shared stores** (`providedIn: 'root'`) for state that should survive navigation: `VehiclesStore` keeps the search and page when you come back to the list; `RevenueStore`.
+- **Shared stores** (`providedIn: 'root'`) for state that should survive navigation: `VehiclesStore` keeps the search and page when you come back to the list; `RevenueStore`; `ThemeStore` remembers the dark or light theme.
 - **Per-page stores** (in the page's `providers`) for state that belongs to one visit: `VehicleDetailStore`, `OrderDetailStore`, `OrderSummaryStore`, `BoardStore`, `DashboardStore`. Each visit starts fresh, so data of a previous vehicle or order never flashes up.
 - Business rules live in the stores as `computed` signals (e.g. `OrderDetailStore.canComplete`, `isLocked`), so they are tested once and the pages only display them.
 
@@ -106,7 +108,7 @@ Netlify builds the app from this repository on every push to `main` (settings in
 
 ## Accessibility
 
-Keyboard-visible focus outline, labelled buttons and form fields, status always shown as text (not colour alone), screen-reader text for the chart plus a table of the same numbers, arrow buttons as the keyboard alternative to dragging, reduced motion respected, text contrast checked on the dark theme.
+Keyboard-visible focus outline, labelled buttons and form fields, status always shown as text (not colour alone), screen-reader text for the chart plus a table of the same numbers, arrow buttons as the keyboard alternative to dragging, reduced motion respected, text contrast checked with axe in both themes (known exceptions, below the 4.5:1 target: in the dark theme, white text on the blue buttons (4.2:1) and on the green "Complete order" button (2.7:1)).
 
 ## How the plan changed
 
@@ -121,7 +123,7 @@ The project follows the accepted proposal (`Proposal.docx`) and `PLAN.md`, with 
 | Timeline: core pages by the checkpoint (14 Dec), board, chart, states and polish by the final (27 Dec) | All must-have features were built and deployed **before the checkpoint** | The backend was finished early (26 Nov), so the frontend could start sooner; the time until the final goes to testing on real devices, fixes, nice-to-haves and preparing to explain the code |
 | Way of working: I write all frontend code myself, Claude acts as a tutor | I set up the project and the theme myself; from 11 Dec, **Claude wrote most of the components, pages and tests** in small commits and explained each one, and I reviewed and tested them | To finish the must-haves in time and have the rest of the period for testing and understanding the code. `CLAUDE.md` is left as it was written, as a record of the original rules |
 
-From the proposal's nice-to-haves, the **printable order summary** is done. Still open: roles (e.g. only a manager can delete and see revenue) and a light/dark theme toggle.
+From the proposal's nice-to-haves, the **printable order summary** and the **light/dark theme toggle** are done. Still open: roles (e.g. only a manager can delete and see revenue).
 
 ## Use of AI
 

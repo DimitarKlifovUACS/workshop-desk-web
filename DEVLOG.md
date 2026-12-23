@@ -25,3 +25,5 @@
 **11 Dec 2026** — I found that login on my iPad looped back to the login page with no error. The login page now shows why a sign-in failed; it said the iPad's clock was wrong (the token check is time-based).
 
 **23 Dec 2026** — I chose the printable order summary as the nice-to-have to add. Built at /orders/:id/print (print or save as PDF). 108 tests.
+
+**23 Dec 2026** — I asked for a light/dark theme toggle. Added in the top bar; it switches the colour variables, updates the chart and is remembered. Contrast checked with axe in both themes. 114 tests.
